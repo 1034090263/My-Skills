@@ -33,6 +33,40 @@ Copy-Item -Recurse -LiteralPath '.\My-Skills\skills\academic-humanize-writing' -
 
 若 Codex 没有立即发现新 Skill，请重新启动 Codex。
 
+## Sync to GitHub
+
+仓库根目录提供 `sync-skills.ps1`。它会：
+
+1. 扫描 `~/.codex/skills/` 下所有包含 `SKILL.md` 的个人 Skill；
+2. 排除 `.system` 和插件缓存；
+3. 将新增和修改镜像到本仓库，检查常见密钥格式；
+4. 自动提交并推送到 `origin/main`；
+5. Windows 系统代理可用时自动让 Git 通过该代理连接 GitHub。
+
+日常同步只需在仓库目录运行：
+
+```powershell
+.\sync-skills.ps1
+```
+
+指定提交说明：
+
+```powershell
+.\sync-skills.ps1 -Message "Update academic writing skill"
+```
+
+只同步和提交、不推送：
+
+```powershell
+.\sync-skills.ps1 -NoPush
+```
+
+如果 PowerShell 阻止脚本运行，可使用：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\sync-skills.ps1
+```
+
 ## Repository scope
 
 - 仅包含个人安装或创建的 Skill。
