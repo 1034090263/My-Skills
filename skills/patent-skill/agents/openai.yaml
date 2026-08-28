@@ -1,0 +1,7 @@
+interface:
+  display_name: "Patent Skill"
+  short_description: "Build Chinese patent claims, specification, formulas, and attached figures as one reusable workflow."
+  default_prompt: "Use $patent-skill to rebuild a Chinese patent package including claims, specification, native Word formulas, and native PowerPoint attached figures aligned with the patent logic."
+
+policy:
+  allow_implicit_invocation: true
