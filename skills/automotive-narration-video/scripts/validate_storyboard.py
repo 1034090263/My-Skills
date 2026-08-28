@@ -22,7 +22,6 @@ FIELD_ORDER = (
     "non_diegetic_music:",
 )
 SHOT_MARKERS = (
-    "**旁白**",
     "**H3原声（无旁白、无配乐）**",
     "**生图提示词**",
     "**四格时间锚点**",
@@ -55,6 +54,14 @@ def main() -> int:
     matches = list(SHOT_RE.finditer(text))
     errors: list[str] = []
     warnings: list[str] = []
+    grouped_narration_mode = "**配音段落**" in text
+
+    if grouped_narration_mode and not any(
+        marker in text for marker in ("连续配音段", "配音段落分配", "grouped narration")
+    ):
+        errors.append(
+            "Grouped narration fields were found, but no mother-script/segment-allocation section is present."
+        )
 
     if not matches:
         errors.append("No headings matching '### 镜头 NN｜标题｜N 秒' were found.")
@@ -103,6 +110,15 @@ def main() -> int:
         for marker in SHOT_MARKERS:
             if marker not in segment:
                 errors.append(f"{label}: missing marker {marker!r}.")
+
+        narration_markers = ("**旁白**", "**旁白定位**", "**配音段落**", "**原声留白**")
+        if not any(marker in segment for marker in narration_markers):
+            errors.append(
+                f"{label}: missing narration editorial metadata; add a segment ID, phrase cue, "
+                "per-shot narration, or intentional sound-only-gap note."
+            )
+        if grouped_narration_mode and "**配音段落**" not in segment:
+            errors.append(f"{label}: grouped narration mode requires a **配音段落** field.")
 
         if "**衔接进入**" not in segment and "Continuity in:" not in segment:
             warnings.append(f"{label}: no explicit Chinese continuity-in field found.")

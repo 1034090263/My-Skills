@@ -5,7 +5,9 @@
 - Exact vehicle identity is resolved; related models and translated nicknames are not conflated.
 - Dates, generations, trims, engines, performance, racing, police, film, regulation, production, and current status are sourced.
 - Disputed lore is labeled.
-- Narration has a hook, causal progression, turning point, and ending; each line is speakable within its clip.
+- Narration has a hook, causal progression, turning point, and ending. Semantic segments may span multiple clips; each complete segment is speakable within its combined assigned duration without an unnaturally fast read.
+- The complete mother script appears once, followed by a clear segment-to-shot allocation. Per-shot fields contain only phrase cues or intentional narration-gap notes rather than duplicated full paragraphs.
+- Segment boundaries follow rhetorical turns instead of every shot boundary; J-cut/L-cut alignment and important sound-only gaps are identified.
 
 ## Shot timing and motion
 
@@ -60,7 +62,7 @@
 - Motion interpolation does not reset vehicle, environment, lighting, weather, direction, or camera axis.
 - The exact rendering language of `<Picture 1>` is preserved.
 - Generic cel shading is not imposed when `<Picture 1>` instead shows nuanced semi-realistic 2D shading, reflections, rain, materials, or cinematic lighting.
-- The complete Mandarin narration remains in the overview and each shot's `**旁白**` field for later recording, but no narration or `<d>` dialogue appears inside H3 blocks.
+- The complete Mandarin mother script and grouped segment paragraphs remain in editorial sections for later recording. Each shot contains a segment ID plus a phrase cue or intentional narration-gap note; no narration, segment instruction, or `<d>` dialogue appears inside H3 blocks.
 - H3 blocks contain no `<Audio 1>`, speaker ID, voice-reference instruction, narration, dialogue, singing, chanting, radio speech, intelligible crowd voice, or other human vocal layer unless the user explicitly requested an override.
 - Every shot includes `**H3原声（无旁白、无配乐）**` with a distinct sound plan appropriate to its exact vehicle, era, visible mechanism, and environment.
 - `detailed_description` synchronizes the named diegetic sounds to A→B→C→D; `overall_soundscape` keeps them prominent, spatially placed, and mechanically specific instead of generic.

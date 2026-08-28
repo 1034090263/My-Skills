@@ -90,6 +90,15 @@ After the temporal rule, write the clip in visible chronological order. Include:
 
 Keep one `[Shot 1]` for a normal 5–10-second clip. Use internal cuts only when essential and timestamp later shots.
 
+## Grouped narration metadata stays outside H3
+
+The editorial narration may be organized as one semantic segment spanning several clips. The main Markdown can include a mother script, `SNN` segment table, per-shot `**配音段落**` metadata, phrase cues, J-cut/L-cut notes, and intentional narration gaps. None of that belongs inside an H3 prompt.
+
+- Do not generate one narration instruction merely because each clip has its own H3 block.
+- Do not copy a segment paragraph or per-shot phrase cue into `summary`, `detailed_description`, `overall_soundscape`, or the Chinese H3 translation.
+- A shot marked as a narration gap still receives a complete, prominent diegetic sound plan.
+- The editor records and mixes each semantic segment continuously across its assigned shot range after H3 generation.
+
 ## Relationship to board generation
 
 H3 receives only the current complete `BOARD-NN` as `<Picture 1>`. It does not receive the previous board, online lookup images, original car sheets, or separate panel crops. The previous-board chain was used only while generating the current board.
@@ -129,4 +138,4 @@ Only add music when explicitly requested.
 
 ## Chinese review translation
 
-Translate the complete English prompt, including board definition, retention, temporal rule, rendering preservation, action, camera, voice-free diegetic sound rule, continuity, soundscape, and `N/A`. Preserve `<Picture 1>`, subject labels, and the A/B/C/D meanings. Keep the separate `**旁白**` field outside this translation.
+Translate the complete English prompt, including board definition, retention, temporal rule, rendering preservation, action, camera, voice-free diegetic sound rule, continuity, soundscape, and `N/A`. Preserve `<Picture 1>`, subject labels, and the A/B/C/D meanings. Keep the mother script, `**配音段落**`, per-shot `**旁白**` cue, and narration-gap notes outside this translation.

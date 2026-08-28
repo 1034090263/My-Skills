@@ -15,7 +15,7 @@ Use this order unless the user supplies a house format:
 2. research basis, sources, and factual caveats;
 3. unified visual, vehicle, narration, sound, and 2×2 reference rules;
 4. companion board-prompt map;
-5. storyboard overview with total duration;
+5. full mother script, grouped narration table, and storyboard overview with total duration;
 6. cross-shot D-to-A continuity plan;
 7. shot-by-shot storyboard and bilingual H3 prompts;
 8. final quality-control summary and cited sources.
@@ -26,9 +26,10 @@ Metadata states subject, language, aspect ratio, approximate duration, clip rang
 
 - Source important dates, specifications, regulatory claims, and current status using authoritative pages.
 - Label disputed lore and conflicting figures.
-- Present the polished full narration once, then repeat the assigned line per shot.
+- Present the polished full narration once, then divide it into semantic continuous-narration segments that may cover multiple adjacent shots. Do not repeat the full segment paragraph under every shot.
 - Use natural spoken Mandarin. Default documentary delivery is about 3.8–4.2 Chinese characters per second.
-- Reserve roughly 0.4–0.8 seconds for visual or natural-sound lead-in and 0.3–0.8 seconds for the D ending.
+- Calculate speakability against each segment's combined shot duration. Reserve visual or natural-sound lead-ins, decisive mechanical accents, and D endings where they matter instead of filling every second with voice.
+- Preserve intentional voice-free gaps for startup, shift, launch, pass-by, mechanism reveal, or final environmental decay.
 
 ## Visual and style bible
 
@@ -44,7 +45,15 @@ Define:
 - no reference audio or generated human voice in H3;
 - shot-specific, foregrounded diegetic automotive/environmental sound and `non_diegetic_music: N/A` by default.
 
-## Overview table
+## Narration and overview tables
+
+Before the shot list, include:
+
+1. the complete polished mother script once;
+2. a grouped narration table with segment ID, covered shot range, combined duration, full paragraph, approximate delivery rate, emotional arc, and intentional sound-only gaps;
+3. a per-shot overview with each shot's segment ID and phrase-to-picture cue.
+
+Default to one continuous recorded audio file per semantic segment, not one audio file per clip. The same segment may cross several shot boundaries through J-cuts or L-cuts. If the user explicitly requests independent per-shot lines, switch modes and make each line self-contained.
 
 Include at least: shot, title, duration, era/topic, `BOARD-NN`, narration purpose, dominant motion/mechanism, and transition out. Avoid rows whose only action is people looking, paperwork appearing, a stationary car, or camera movement; compress or attach these beats to mechanical cause-and-effect.
 
@@ -71,7 +80,8 @@ Continuity also preserves vehicle generation, door count, proportions, color, wh
 
 **动画画面 / 场景 / 人物**：...
 **镜头语言**：...
-**旁白**：...
+**配音段落**：SNN｜覆盖镜头NN–NN｜连续录制或本镜原声留白说明。
+**旁白**：只写与本镜画面对位的短语提示，或写“（本镜不另起旁白，保留机械原声。）”。不要在每个镜头重复整段配音。
 **H3原声（无旁白、无配乐）**：逐镜针对的环境、发动机、传动、轮胎、悬挂、制动或电驱声音；旁白仅供后期录制。
 **衔接进入**：...
 **衔接出去**：...
@@ -110,8 +120,8 @@ The user copies one H3 code block, uploads one complete current board as `<Pictu
 - Default clips: 5–10 seconds unless the user requests another supported range.
 - Use 5–6 seconds for one fast mechanical beat, 7–8 seconds for two-stage action, and 9–10 seconds only when three or more readable states, a multi-generation montage, or a major finale needs the space.
 - Derive the exact duration from spoken-character count, natural-sound lead-in, action complexity, and the final D hold. Across eight or more clips, use at least three distinct durations unless uniform timing is explicitly requested.
-- One principal narration idea per clip.
-- Rewrite narration that does not fit; do not demand unnatural delivery.
+- One principal visual or mechanical idea per clip. One narration idea may span several adjacent clips.
+- Check narration density over the complete segment range, not each shot in isolation. Rewrite, regroup, or adjust suitable clip durations when a segment does not fit; do not demand unnatural delivery.
 - D remains readable and held for the final 0.5 seconds so the next board can receive it.
 
 ## Dynamic direction and sound
