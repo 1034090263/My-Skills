@@ -1,0 +1,97 @@
+% Generic three-region framework figure (environment / method / training) in IEEE style.
+% Compile:  rm -f framework_template.pdf && tectonic framework_template.tex
+% Fonts match an IEEEtran manuscript: Times text (ptm) + Computer Modern math.
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\renewcommand{\rmdefault}{ptm}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,shapes.geometric,decorations.pathreplacing}
+
+\definecolor{envC}{HTML}{B03A2E}\definecolor{envF}{HTML}{FDF3F1}
+\definecolor{polC}{HTML}{1F5FA8}\definecolor{polF}{HTML}{F0F5FC}
+\definecolor{trnC}{HTML}{2E7D32}\definecolor{trnF}{HTML}{F0F8F0}
+\definecolor{accO}{HTML}{E08A1E}\definecolor{boxY}{HTML}{FFF8E1}
+
+% Style names must not clash with built-in TikZ keys (e.g. "cap", "line", "shape").
+\tikzset{
+  >={Triangle[length=4.2pt, width=3.6pt]},                       % flat-tail solid arrowheads
+  region/.style={draw=#1, dashed, line width=0.8pt, rounded corners=6pt},
+  card/.style={draw=black!55, fill=white, rounded corners=2.5pt, line width=0.45pt, anchor=north west},
+  flow/.style={->, line width=0.65pt, black!75},
+  train/.style={-{Triangle[length=5pt, width=4.2pt]}, line width=0.8pt, trnC, dash pattern=on 3pt off 2pt},
+  rtitle/.style={anchor=north west, font=\footnotesize\bfseries, text=#1},
+  ttl/.style={font=\scriptsize\bfseries, align=center, anchor=north},
+  fml/.style={font=\scriptsize, align=center, inner sep=1pt},
+  note/.style={font=\tiny, align=center, inner sep=1pt, text=black!80},
+  badge/.style={circle, fill=#1, text=white, font=\tiny\bfseries, inner sep=0.6pt, minimum size=8pt},
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm]
+%% Regions: leave >= 0.3 cm between a region title and the first card/badge below it.
+\draw[region=envC, fill=envF] (0,0.15) rectangle (5.6,7.4);
+\draw[region=polC, fill=polF] (6.15,3.95) rectangle (16.6,7.4);
+\draw[region=trnC, fill=trnF] (6.15,0.15) rectangle (16.6,3.5);
+\node[rtitle=envC] at (0.12,7.37) {(a) Environment};
+\node[rtitle=polC] at (6.27,7.37) {(b) Method};
+\node[rtitle=trnC] at (6.27,3.47) {(c) Training};
+
+%% (a) two cards: icon + 1-2 key equations each
+\node[card, minimum width=5.1cm, minimum height=3.0cm] (E1) at (0.25,6.9) {};
+\node[ttl] at (2.8,6.83) {system dynamics};
+\begin{scope}[shift={(1.9,4.85)}]
+  \foreach \x/\h in {0/0.3,1/0.55,2/0.85,3/0.7,4/0.4,5/0.5}{\fill[accO!75] (0.25*\x,0) rectangle ++(0.18,\h);}
+  \draw[envC, dashed, line width=0.6pt] (-0.05,0.6) -- (1.55,0.6) node[right, note, text=envC] {$C_i$};
+  \draw[black!60, line width=0.4pt] (-0.05,0) -- (1.6,0);
+\end{scope}
+\node[fml] at (2.8,4.35) {$Q_i(t+1)=\left[D_i(t)+Q_i(t)-S_i(t)\right]_+$};
+
+\node[card, minimum width=5.1cm, minimum height=3.0cm] (E2) at (0.25,3.4) {};
+\node[ttl] at (2.8,3.33) {agent state};
+\node[fml] at (2.8,2.4) {$x_k(t)=\left(p_k(t),e_k(t)\right)$};
+\node[fml] at (2.8,1.4) {$e_k(t+1)=\left[e_k(t)-E_k(t)\right]_+$};
+\draw[flow] (2.8,3.4) -- node[right, note] {$M_i(t)$} (2.8,3.9);
+
+%% (b) numbered module cards; >= 0.4 cm gaps so arrow shafts stay visible
+\node[card, minimum width=2.6cm, minimum height=2.6cm] (B1) at (6.45,6.9) {};
+\node[ttl] at (7.75,6.83) {observation $o_t$};
+\begin{scope}[shift={(7.15,4.85)}]
+  \foreach \r in {0,...,4}{\foreach \c/\v in {0/20,1/50,2/35,3/65,4/25,5/45}{
+    \pgfmathtruncatemacro{\shade}{mod(\v+17*\r,70)+15}
+    \fill[polC!\shade] (0.2*\c,0.2*\r) rectangle ++(0.19,0.19);}}
+\end{scope}
+\node[card, minimum width=2.6cm, minimum height=2.6cm] (B2) at (9.5,6.9) {};
+\node[ttl] at (10.8,6.83) {graph encoder};
+\begin{scope}[shift={(10.3,5.0)}]
+  \draw[black!45, line width=0.5pt] (0,0.5)--(0.5,0.9)--(1.0,0.55)--(0.75,0.05)--(0.2,0.1)--cycle (0.5,0.9)--(0.2,0.1);
+  \foreach \p/\q in {0/0.5,0.5/0.9,1.0/0.55,0.75/0.05,0.2/0.1}{\fill[polC] (\p,\q) circle (0.075);}
+\end{scope}
+\node[card, minimum width=3.7cm, minimum height=2.6cm] (B3) at (12.55,6.9) {};
+\node[ttl] at (14.4,6.83) {value head};
+\node[fml] at (14.4,5.6) {$q_{\theta,i}(o_t,c)=V_\theta(o_t)$};
+\node[fml] at (14.4,5.15) {$+\mathcal A_{\theta,i}(o_t,c)-\overline{\mathcal A}_\theta$};
+\foreach \n/\x in {1/6.45,2/9.5,3/12.55}{\node[badge=polC] at (\x,6.9) {\n};}
+\draw[flow] (B1.east |- 0,5.6) -- (B2.west |- 0,5.6);
+\draw[flow] (B2.east |- 0,5.6) -- (B3.west |- 0,5.6);
+
+%% (c) training cards
+\node[card, fill=boxY, minimum width=4.6cm, minimum height=2.6cm] (C1) at (6.45,3.0) {};
+\node[ttl] at (8.75,2.93) {reward};
+\node[fml] at (8.75,1.6) {$r_t=\lambda_g\psi_\rho(\Gamma_t)-\lambda_d\mathcal D_t$};
+\node[card, minimum width=4.75cm, minimum height=2.6cm] (C2) at (11.5,3.0) {};
+\node[ttl] at (13.875,2.93) {target};
+\node[fml] at (13.875,1.6) {$y_t=r_t+\gamma\widehat Q_{\theta^-}(o_{t+1},a^\star)$};
+\draw[flow] (C1.east |- 0,1.6) -- (C2.west |- 0,1.6);
+
+%% closed loop and training loop (route loops OUTSIDE all regions)
+\draw[flow] (E1.east |- 0,5.6) -- (B1.west |- 0,5.6);
+\draw[flow] (14.4,4.3) -- (14.4,3.73) -- (5.88,3.73) -- (5.88,2.0) -- (E2.east |- 0,2.0);
+\node[note, fill=white] at (10.2,3.73) {executed action $a_t$};
+\draw[train, rounded corners=3pt] (C2.east |- 0,1.6) -- (17.0,1.6) -- (17.0,5.6) -- (B3.east |- 0,5.6);
+\node[font=\scriptsize, text=trnC, rotate=90, anchor=south] at (17.05,3.6) {update $\theta$};
+
+%% legend
+\draw[flow] (6.45,-0.2) -- (7.0,-0.2) node[right, note, text=black] {closed loop};
+\draw[train] (8.6,-0.2) -- (9.15,-0.2) node[right, note, text=black] {training only};
+\end{tikzpicture}
+\end{document}

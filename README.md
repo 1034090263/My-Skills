@@ -10,6 +10,7 @@
 | `automotive-narration-video` | 为汽车历史、文化和工程主题制作中文解说视频包、4K 2×2 分镜板及 MiniMax H3 提示词。 |
 | `h3-prompt-writing` | 编写 MiniMax H3 的 T2VA、I2VA、FL2VA、L2VA 和 Ref2VA 视频生成提示词。 |
 | `patent-skill` | 创建和修订中文专利权利要求、说明书、公式及原生 PowerPoint 专利附图。 |
+| `ieee-paper-figures` | 按 IEEE 期刊风格绘制论文结果图（matplotlib）和方法框架图（TikZ），附参考论文图例、样式模块、框架图模板及图文一致性检查清单。 |
 
 ## Install
 

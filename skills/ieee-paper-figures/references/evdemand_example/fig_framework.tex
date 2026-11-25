@@ -1,0 +1,291 @@
+% Framework overview figure (Fig. 1). Compile in this directory: tectonic fig_framework.tex
+% Fonts match the manuscript: Times text (ptm) with Computer Modern math.
+% All symbols follow the notation of main.tex.
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\renewcommand{\rmdefault}{ptm}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,shapes.geometric,decorations.pathreplacing}
+
+\definecolor{envC}{HTML}{B03A2E}\definecolor{envF}{HTML}{FDF3F1}
+\definecolor{polC}{HTML}{1F5FA8}\definecolor{polF}{HTML}{F0F5FC}
+\definecolor{trnC}{HTML}{2E7D32}\definecolor{trnF}{HTML}{F0F8F0}
+\definecolor{accO}{HTML}{E08A1E}\definecolor{boxY}{HTML}{FFF8E1}
+\definecolor{grayL}{HTML}{BFC5CC}
+
+\tikzset{
+  >={Triangle[length=4.2pt, width=3.6pt]},
+  region/.style={draw=#1, dashed, line width=0.8pt, rounded corners=6pt},
+  card/.style={draw=black!55, fill=white, rounded corners=2.5pt, line width=0.45pt, anchor=north west},
+  flow/.style={->, line width=0.65pt, black!75},
+  train/.style={-{Triangle[length=5pt, width=4.2pt]}, line width=0.8pt, trnC, dash pattern=on 3pt off 2pt},
+  rtitle/.style={anchor=north west, font=\footnotesize\bfseries, text=#1},
+  ttl/.style={font=\scriptsize\bfseries, align=center, anchor=north},
+  fml/.style={font=\scriptsize, align=center, inner sep=1pt},
+  note/.style={font=\tiny, align=center, inner sep=1pt, text=black!80},
+  badge/.style={circle, fill=#1, text=white, font=\tiny\bfseries, inner sep=0.6pt, minimum size=8pt},
+}
+% vehicle glyph with battery level (#3 in [0,1]); optional scale #1
+\newcommand{\vehicle}[3][1]{%
+  \begin{scope}[shift={(#2)}, scale=#1]
+    \fill[polC!75] (0,0.07) rectangle (0.30,0.25);
+    \fill[polC] (0.30,0.07) -- (0.42,0.07) -- (0.42,0.17) -- (0.37,0.22) -- (0.30,0.22) -- cycle;
+    \fill[white] (0.04,0.115) rectangle (0.26,0.205);
+    \fill[trnC!85] (0.05,0.125) rectangle ({0.05+0.20*#3},0.195);
+    \fill[black!80] (0.08,0.06) circle (0.042); \fill[black!80] (0.34,0.06) circle (0.042);
+  \end{scope}}
+\newcommand{\bolt}[1]{\fill[accO, shift={(#1)}, scale=0.55] (0.12,0.4)--(0,0.17)--(0.09,0.17)--(0.02,0)--(0.2,0.25)--(0.11,0.25)--(0.2,0.4)--cycle;}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm]
+
+%% ================= regions =================
+\draw[region=envC, fill=envF] (0,0.15) rectangle (7.7,10.9);
+\draw[region=polC, fill=polF] (8.25,5.55) rectangle (21.9,10.9);
+\draw[region=trnC, fill=trnF] (8.25,0.15) rectangle (21.9,5.0);
+\node[rtitle=envC] at (0.12,10.87) {(a) Closed-loop regional environment};
+\node[rtitle=polC] at (8.37,10.87) {(b) Graph Double DQN dispatch policy};
+\node[rtitle=trnC] at (8.37,4.97) {(c) Paired counterfactual training};
+
+%% ================= (a) environment =================
+\node[card, minimum width=7.2cm, minimum height=2.65cm] (E1) at (0.25,10.1) {};
+\node[anchor=north west, inner sep=0] at (0.4,10.0) {\includegraphics[width=2.45cm]{map_thumb.png}};
+\node[ttl] at (5.25,9.98) {road network};
+\node[fml] at (5.25,9.35) {$G=(\mathcal I,\mathcal E)$};
+\node[fml] at (5.25,8.8) {$d_{ij},\ \tau_{ij},\ r_{ij}$};
+\node[fml] at (5.25,8.25) {$E^{\mathrm{move}}_{ij}=\eta_d d_{ij}$};
+
+\node[card, minimum width=2.75cm, minimum height=2.55cm] (E2) at (0.25,7.15) {};
+\node[ttl] at (1.625,7.08) {charging activity};
+\begin{scope}[shift={(0.55,5.55)}]
+  \foreach \x/\h in {0/0.2,1/0.3,2/0.47,3/0.72,4/0.88,5/0.82,6/0.6,7/0.4,8/0.26,9/0.34}{
+    \fill[accO!75] (0.2*\x,0) rectangle ++(0.15,\h);}
+  \draw[envC, dashed, line width=0.6pt] (-0.05,0.52) -- (1.95,0.52) node[right, font=\tiny, text=envC, inner sep=1pt] {$C_i$};
+  \draw[black!60, line width=0.4pt] (-0.05,0) -- (2.05,0);
+\end{scope}
+\node[fml] at (1.625,5.2) {$D_i(t)=V_i(t)+\xi_i(t)$};
+\node[fml] at (1.625,4.83) {$\widetilde D_i(t)=D_i(t-1)$};
+
+\node[card, minimum width=4.0cm, minimum height=2.55cm] (E3) at (3.45,7.15) {};
+\node[ttl] at (5.45,7.08) {regional backlog};
+\begin{scope}[shift={(4.7,5.6)}]
+  \fill[accO!25] (0,0) rectangle (1.2,0.48);
+  \draw[black!65, line width=0.6pt] (0,0.9) -- (0,0) -- (1.2,0) -- (1.2,0.9);
+  \draw[accO, line width=0.5pt] (0,0.48) -- (1.2,0.48);
+  \node[font=\scriptsize] at (0.6,0.24) {$Q_i(t)$};
+  \draw[->, line width=0.55pt, black!70] (0.42,1.1) -- (0.42,0.6) node[pos=0.25, right, font=\tiny, inner sep=1.5pt] {$D_i(t)$};
+  \draw[->, line width=0.55pt, black!70] (1.2,0.2) -- (1.5,0.2) node[right, font=\tiny, inner sep=1pt] {$S_i(t)$};
+\end{scope}
+\node[fml] at (5.45,5.2) {$S_i(t)=\min\{L_i(t),\,C_i+M_i(t)\}$};
+\node[fml] at (5.45,4.83) {$Q_i(t+1)=\left[L_i(t)-S_i(t)\right]_+$};
+\draw[flow] (E2.east |- 0,6.1) -- (E3.west |- 0,6.1);
+
+\node[card, minimum width=7.2cm, minimum height=3.7cm] (E4) at (0.25,4.3) {};
+\node[ttl] at (3.85,4.23) {mobile-storage fleet};
+\node[fml] at (3.85,3.7) {$x_k(t)=\left(p_k(t),e_k(t),\ell_k(t),g_k(t),w_k(t)\right)$};
+\vehicle[1.45]{0.45,3.0}{0.9}
+\vehicle[1.45]{0.45,2.6}{0.6}
+\vehicle[1.45]{0.45,2.2}{0.3}
+\node[note, anchor=north] at (0.75,2.18) {$e_k(t)$};
+\begin{scope}[shift={(2.6,2.65)}]
+  \draw[black!60, line width=0.5pt] (0,0) -- (3.9,0);
+  \foreach \x in {0,1.3,2.6,3.9}{\draw[black!60] (\x,-0.06) -- (\x,0.06);}
+  \fill[grayL!70] (0,0.1) rectangle (1.3,0.42);
+  \vehicle[1.0]{0.4,0.12}{0.8}
+  \node[note, anchor=south] at (0.65,0.47) {travel $\max\{1,\lceil\tau_{ij}/\Delta t\rceil\}$};
+  \vehicle[1.0]{1.5,0.12}{0.7}\bolt{2.0,0.1}
+  \vehicle[1.0]{2.8,0.12}{0.5}\bolt{3.3,0.1}
+  \draw[decoration={brace, amplitude=3pt, mirror}, decorate, black!60] (1.35,-0.1) -- (3.85,-0.1)
+    node[midway, below=3pt, font=\tiny] {service $E_k^{\mathrm{srv}}(t)$, dwell $w_{\min}$};
+\end{scope}
+\node[fml] at (3.85,1.68) {$e_k(t+1)=\left[e_k(t)-E_k^{\mathrm{move}}(t)-E_k^{\mathrm{srv}}(t)\right]_+$};
+\node[fml] at (3.85,1.26) {$\chi_{kij}(t)=\sigma_k(t)\,r_{ij}\,\mathbf{1}\{i\ne j\}$};
+\node[fml] at (3.85,0.88) {$\times\,\mathbf{1}\{e_k(t)-E_{ij}^{\mathrm{move}}\ge e_{\min}\}$};
+\draw[flow] (5.45,4.3) -- node[right, font=\tiny, inner sep=1.5pt] {$M_i(t)$} (5.45,4.6);
+
+\begin{scope}[xshift=1.65cm]
+%% ================= (b) policy =================
+\node[card, minimum width=2.15cm, minimum height=4.3cm] (O) at (6.85,10.1) {};
+\node[ttl] at (7.925,10.03) {observation $o_t$};
+\begin{scope}[shift={(7.325,8.0)}]
+  \foreach \r in {0,...,7}{\foreach \c/\v in {0/20,1/45,2/30,3/60,4/15,5/40}{
+    \pgfmathtruncatemacro{\shade}{mod(\v+17*\r,70)+15}
+    \fill[polC!\shade] (0.2*\c,0.2*\r) rectangle ++(0.19,0.19);}}
+\end{scope}
+\node[fml] at (7.925,7.73) {$\widetilde D_i,\ Q_i,\ M_i,\ldots$};
+\begin{scope}[shift={(7.325,6.95)}]
+  \foreach \c in {0,...,5}{\fill[trnC!55] (0.2*\c,0) rectangle ++(0.19,0.19);}
+\end{scope}
+\node[fml] at (7.925,6.67) {$x_k(t)$, hour of day};
+\node[note] at (7.925,6.25) {$A,\ d_{ij},\ \tau_{ij},\ r_{ij}$};
+
+% 1 edge-aware GNN
+\node[card, minimum width=2.4cm, minimum height=2.05cm] (G) at (9.3,10.1) {};
+\node[ttl] at (10.5,10.03) {edge-aware GNN};
+\begin{scope}[shift={(9.55,8.35)}]
+  \draw[polC, line width=0.9pt] (0,0.55)--(0.5,0.85);
+  \draw[trnC, line width=0.9pt] (0.5,0.85)--(1.0,0.6);
+  \draw[accO, line width=0.9pt] (1.0,0.6)--(0.85,0.1);
+  \draw[envC, line width=0.9pt] (0.85,0.1)--(0.25,0.15)--(0,0.55);
+  \draw[black!45, line width=0.5pt] (0.5,0.85)--(0.25,0.15) (1.0,0.6)--(0.25,0.15);
+  \foreach \p/\q in {0/0.55,0.5/0.85,1.0/0.6,0.25/0.15,0.85/0.1}{\fill[polC] (\p,\q) circle (0.075);}
+\end{scope}
+\node[font=\scriptsize, align=left, anchor=west, inner sep=0] at (10.85,8.85)
+  {\textcolor{polC}{$A$}\\[-1pt] \textcolor{trnC}{$d_{ij}$}\\[-1pt] \textcolor{accO}{$\tau_{ij}$}\\[-1pt] \textcolor{envC}{$r_{ij}$}};
+\node[badge=polC] at (9.3,10.1) {1};
+
+% 2 fleet encoder
+\node[card, minimum width=2.4cm, minimum height=1.95cm] (F) at (9.3,7.75) {};
+\node[ttl] at (10.5,7.68) {fleet encoder};
+\begin{scope}[shift={(10.0,6.25)}]
+  \foreach \L/\x/\n in {a/0/3,b/0.5/4,c/1.0/2}{\foreach \y in {1,...,\n}{\coordinate (m\L\y) at (\x,{0.18*\y+0.09*(4-\n)});}}
+  \foreach \y in {1,2,3}{\foreach \z in {1,...,4}{\draw[black!35, line width=0.3pt] (ma\y) -- (mb\z);}}
+  \foreach \y in {1,...,4}{\foreach \z in {1,2}{\draw[black!35, line width=0.3pt] (mb\y) -- (mc\z);}}
+  \foreach \L/\n in {a/3,b/4,c/2}{\foreach \y in {1,...,\n}{\fill[trnC!80] (m\L\y) circle (0.055);}}
+\end{scope}
+\node[badge=polC] at (9.3,7.75) {2};
+
+% 3 global context
+\node[card, minimum width=1.3cm, minimum height=2.9cm] (C) at (12.0,9.45) {};
+\node[ttl] at (12.65,9.38) {global\\context};
+\begin{scope}[shift={(12.5,7.3)}]
+  \foreach \y/\c in {0/polC!70,1/polC!40,2/trnC!60,3/trnC!35,4/accO!60}{\fill[\c] (0,0.2*\y) rectangle ++(0.3,0.18);}
+\end{scope}
+\node[note] at (12.65,6.95) {pooling};
+\node[badge=polC] at (12.0,9.45) {3};
+
+% 4 dueling dispatch-count head
+\node[card, minimum width=6.3cm, minimum height=2.05cm] (D) at (13.6,10.1) {};
+\node[ttl] at (16.75,10.03) {dueling dispatch-count head};
+\node[draw=polC, fill=polF, rounded corners=1.5pt, font=\scriptsize, inner sep=1.5pt, minimum height=0.34cm] (Vh) at (14.55,9.53) {$V_\theta(o_t)$};
+\node[draw=polC, fill=polF, rounded corners=1.5pt, font=\scriptsize, inner sep=1.5pt, minimum height=0.34cm] (Ah) at (14.55,9.0) {$\mathcal A_{\theta,i}(o_t,c)$};
+\node[circle, draw=black!70, inner sep=0.5pt, font=\scriptsize] (plus) at (15.75,9.265) {$+$};
+\draw[flow] (Vh.east) -- (plus);
+\draw[flow] (Ah.east) -- (plus);
+\begin{scope}[shift={(16.25,8.98)}]
+  \foreach \r in {0,...,2}{\foreach \c/\v in {0/70,1/45,2/25,3/12,4/6,5/3}{
+    \pgfmathtruncatemacro{\shade}{max(3,\v-12*\r+12*mod(\r*3,4))}
+    \fill[polC!\shade] (0.27*\c,0.2*\r) rectangle ++(0.26,0.19);}}
+\end{scope}
+\draw[flow] (plus) -- (16.2,9.265);
+\node[fml, anchor=west] at (17.95,9.43) {$q_{\theta,i}(o_t,c)$};
+\node[note, anchor=west] at (17.98,9.1) {$c=0,\ldots,K$};
+\node[fml] at (16.75,8.62) {$q_{\theta,i}(o_t,c)=V_\theta(o_t)+\mathcal A_{\theta,i}(o_t,c)$};
+\node[fml] at (16.75,8.24) {$-\frac{1}{N(K+1)}\sum_{j=1}^{N}\sum_{c'=0}^{K}\mathcal A_{\theta,j}(o_t,c')$};
+\node[badge=polC] at (13.6,10.1) {4};
+
+% 5 count selection
+\node[card, minimum width=3.0cm, minimum height=1.95cm] (S) at (13.6,7.75) {};
+\node[ttl] at (15.1,7.68) {count selection};
+\begin{scope}[shift={(14.35,7.02)}]
+  \foreach \x/\h in {0/0.1,1/0.28,2/0.0,3/0.19,4/0.1,5/0.0,6/0.28}{\fill[polC!70] (0.22*\x,0) rectangle ++(0.17,\h);}
+  \draw[black!60, line width=0.4pt] (-0.05,0) -- (1.55,0);
+\end{scope}
+\node[fml] at (15.1,6.76) {$\widehat Q_\theta(o_t,\mathbf m_t)$ increments};
+\node[fml] at (15.1,6.4) {$-\,\lambda_{\mathrm{dec}}\times$ distance};
+\node[fml] at (15.1,6.04) {$\sum_i m_i(t)\le K$};
+\node[badge=polC] at (13.6,7.75) {5};
+
+% 6 vehicle assignment
+\node[card, minimum width=3.0cm, minimum height=1.95cm] (X) at (16.9,7.75) {};
+\node[ttl] at (18.4,7.68) {vehicle assignment};
+\begin{scope}[shift={(17.67,6.75)}]
+  \foreach \y in {0,1,2}{\vehicle[0.85]{0,0.2*\y}{0.7}}
+  \foreach \y in {0,1,2}{\draw[envC!80, line width=0.5pt] (1.45,{0.2*\y+0.1}) circle (0.07);}
+  \draw[->, line width=0.45pt, trnC!80!black] (0.4,0.1) -- (1.37,0.5);
+  \draw[->, line width=0.45pt, trnC!80!black] (0.4,0.3) -- (1.37,0.1);
+  \draw[->, line width=0.45pt, trnC!80!black] (0.4,0.5) -- (1.37,0.3);
+\end{scope}
+\node[fml] at (18.4,6.45) {$y_{kij}(t)\le\chi_{kij}(t)$};
+\node[fml] at (18.4,6.05) {$\nu_i(t)\le m_i(t)$};
+\node[badge=polC] at (16.9,7.75) {6};
+
+% policy flow
+\draw[flow] (O.east |- 0,9.25) -- (G.west |- 0,9.25);
+\draw[flow] (O.east |- 0,6.85) -- (F.west |- 0,6.85);
+\draw[flow] (G.east |- 0,8.75) -- (C.west |- 0,8.75);
+\draw[flow] (F.east |- 0,7.1) -- (C.west |- 0,7.1);
+\draw[flow] (G.east |- 0,9.82) -- node[note, above=0.5pt] {regional embeddings} (D.west |- 0,9.82);
+\draw[flow] (C.east |- 0,8.4) -- (D.west |- 0,8.4);
+\draw[flow] (15.1,8.05) -- (15.1,7.75);
+\draw[flow] (S.east |- 0,6.85) -- (X.west |- 0,6.85);
+\end{scope}
+
+%% ================= closed-loop links =================
+\draw[flow] (E1.east |- 0,8.75) -- (8.5,8.75);
+\draw[flow] (E3.east |- 0,6.35) -- node[note, above=0.5pt] {$o_t$} (8.5,6.35);
+\draw[flow] (20.05,5.8) -- (20.05,5.28) -- (7.98,5.28) -- (7.98,2.65) -- (E4.east |- 0,2.65);
+\node[note, fill=white] at (14.25,5.28) {executed dispatch $a_t=\mathbf m_t\rightarrow y_{kij}(t)$};
+
+\begin{scope}[xshift=1.65cm]
+%% ================= (c) training =================
+\node[card, minimum width=5.95cm, minimum height=3.95cm] (R1) at (6.85,4.55) {};
+\node[ttl] at (9.825,4.48) {two branches from the same state};
+\node[card, fill=boxY, minimum width=1.0cm, minimum height=0.8cm, anchor=center] (st) at (7.6,2.55) {};
+\begin{scope}[shift={(7.25,2.33)}, scale=0.7]
+  \draw[black!45, line width=0.4pt] (0,0.2)--(0.5,0.5)--(0.95,0.25)--(0.45,0) -- (0,0.2);
+  \foreach \p/\q in {0/0.2,0.5/0.5,0.95/0.25,0.45/0}{\fill[polC] (\p,\q) circle (0.07);}
+\end{scope}
+\node[note, anchor=north] at (7.6,2.1) {state at $t$};
+\node[card, draw=polC, minimum width=1.75cm, minimum height=0.62cm, anchor=center] (ba) at (9.5,3.25) {};
+\vehicle[1.0]{8.8,3.12}{0.8}
+\draw[->, polC, line width=0.6pt] (9.3,3.25) -- (9.7,3.25);
+\vehicle[1.0]{9.75,3.12}{0.6}\bolt{10.12,3.1}
+\node[note, anchor=south] at (9.5,3.57) {action $a_t$ ($x=a$)};
+\node[card, minimum width=1.75cm, minimum height=0.62cm, anchor=center] (b0) at (9.5,1.85) {};
+\vehicle[1.0]{9.25,1.72}{0.8}
+\node[note, anchor=north] at (9.5,1.53) {no dispatch ($x=0$)};
+\draw[flow] (st.east) -- ++(0.25,0) |- (ba.west);
+\draw[flow] (st.east) -- ++(0.25,0) |- (b0.west);
+\begin{scope}[shift={(10.85,1.45)}]
+  \fill[polC!18] plot[smooth] coordinates {(0,0.3) (0.35,0.65) (0.7,1.35) (1.05,1.6) (1.4,1.15) (1.65,0.85)}
+    -- plot[smooth] coordinates {(1.65,0.5) (1.4,0.6) (1.05,0.9) (0.7,1.05) (0.35,0.65) (0,0.3)} -- cycle;
+  \draw[black!65, dashed, line width=0.65pt] plot[smooth] coordinates {(0,0.3) (0.35,0.65) (0.7,1.35) (1.05,1.6) (1.4,1.15) (1.65,0.85)};
+  \draw[polC, line width=0.85pt] plot[smooth] coordinates {(0,0.3) (0.35,0.65) (0.7,1.05) (1.05,0.9) (1.4,0.6) (1.65,0.5)};
+  \draw[->, line width=0.4pt] (0,0) -- (1.8,0) node[anchor=north east, font=\tiny, inner sep=1pt] {$h<H_t$};
+  \draw[->, line width=0.4pt] (0,0) -- (0,2.0) node[anchor=west, font=\tiny, inner sep=2pt] {$\sum_i Q_i^{x}$};
+  \node[font=\tiny, text=polC] at (1.05,1.15) {$\Gamma_t$};
+\end{scope}
+\draw[flow] (ba.east) -- (10.8,3.25);
+\draw[flow] (b0.east) -- (10.8,1.85);
+\node[fml] at (9.825,0.92) {$B^{x}_{t,H_t}=\Delta t\sum_{i=1}^{N}\sum_{h=0}^{H_t-1}Q_i^{x}(t+h+1)$};
+
+\node[card, fill=boxY, minimum width=3.55cm, minimum height=3.95cm] (R2) at (13.05,4.55) {};
+\node[ttl] at (14.825,4.48) {counterfactual reward};
+\begin{scope}[shift={(14.0,3.5)}]
+  \fill[polC!18] (0,0) -- (0.4,0.4) -- (0.85,0.45) -- (1.3,0.23) -- (1.6,0.1) -- (1.6,0) -- cycle;
+  \draw[polC, line width=0.6pt] (0,0) -- (0.4,0.4) -- (0.85,0.45) -- (1.3,0.23) -- (1.6,0.1);
+  \draw[black!60, line width=0.4pt] (0,0) -- (1.7,0);
+  \node[font=\tiny, text=polC] at (0.82,0.19) {$B^0-B^a$};
+\end{scope}
+\node[fml] at (14.825,2.88) {$\Gamma_t=\dfrac{B^{0}_{t,H_t}-B^{a}_{t,H_t}}{N\bar E\Delta t}$};
+\node[fml, anchor=west] at (13.3,2.12) {$r_t=\lambda_g\psi_\rho(\Gamma_t)$};
+\node[fml, anchor=west] at (13.6,1.72) {$+\lambda_{\mathrm{loc}}\psi_\rho(\Gamma^{\mathrm{loc}}_t)$};
+\node[fml, anchor=west] at (13.6,1.32) {$-\lambda_d\mathcal D^{\mathrm{move}}_t/s_d-\lambda_f F_t$};
+\node[fml] at (14.825,0.85) {$H_t=\min\{H,T-t\}$};
+
+\node[card, minimum width=3.05cm, minimum height=3.95cm] (R3) at (16.85,4.55) {};
+\node[ttl] at (18.375,4.48) {Double DQN target};
+\node[draw=polC, fill=polF, trapezium, trapezium angle=70, rotate=-90, minimum width=0.62cm, minimum height=0.3cm] (on) at (17.55,3.6) {};
+\node[fml, anchor=north] at (17.55,3.22) {$\theta$};
+\node[draw=black!55, fill=grayL!40, trapezium, trapezium angle=70, rotate=-90, minimum width=0.62cm, minimum height=0.3cm] (tg) at (19.2,3.6) {};
+\node[fml, anchor=north] at (19.2,3.22) {$\theta^-$};
+\draw[flow] (17.85,3.6) -- node[note, above=1pt] {$a^\star_{t+n_t}$} (18.9,3.6);
+\node[fml] at (18.375,2.6) {$y_t=R_t^{(n_t)}$};
+\node[fml] at (18.375,2.2) {$+(1-\omega_{t+n_t})\,\gamma^{n_t}$};
+\node[fml] at (18.375,1.8) {$\times\widehat Q_{\theta^-}(o_{t+n_t},a^\star_{t+n_t})$};
+\draw[black!30, line width=0.4pt] (17.15,1.42) -- (19.6,1.42);
+\node[fml] at (18.375,1.05) {fit $\widehat Q_\theta(o_t,a_t)$ to $y_t$};
+
+\draw[flow] (R1.east |- 0,2.55) -- (R2.west |- 0,2.55);
+\draw[flow] (R2.east |- 0,2.55) -- (R3.west |- 0,2.55);
+% weight update back to the policy head, routed outside the regions
+\draw[train, rounded corners=3pt] (R3.east |- 0,3.6) -- (20.65,3.85) -- (20.65,9.1) -- (19.9,9.1);
+\node[font=\scriptsize, text=trnC, rotate=90, anchor=south] at (20.7,6.4) {update $\theta$};
+
+%% ================= legend =================
+\draw[flow] (6.85,-0.2) -- (7.4,-0.2) node[right, font=\tiny, text=black] {closed loop (training and evaluation)};
+\draw[train] (10.9,-0.2) -- (11.45,-0.2) node[right, font=\tiny, text=black] {training only};
+\end{scope}
+\end{tikzpicture}
+\end{document}
