@@ -6,7 +6,7 @@
 
 | Skill | 用途 |
 |---|---|
-| `academic-humanize-writing` | 润色中英文科研论文，降低长句、名词堆叠和模板化表达，同时保留公式、引用、数值与技术含义。 |
+| `academic-humanize-writing` | 去除科研论文的 AI 味：先列出 AI 写作的典型问题（复杂定语、生造词组、抽象和装高级的表达、过度精炼与逻辑跳跃、术语未定义、非常见符号、证明写成大段、过度保守或过度声称、自我否定），再给出对应改法、证明与记号规范和自检清单，同时保留公式、引用、数值与技术含义。 |
 | `automotive-narration-video` | 为汽车历史、文化和工程主题制作中文解说视频包、4K 2×2 分镜板及 MiniMax H3 提示词。 |
 | `h3-prompt-writing` | 编写 MiniMax H3 的 T2VA、I2VA、FL2VA、L2VA 和 Ref2VA 视频生成提示词。 |
 | `patent-skill` | 创建和修订中文专利权利要求、说明书、公式及原生 PowerPoint 专利附图。 |

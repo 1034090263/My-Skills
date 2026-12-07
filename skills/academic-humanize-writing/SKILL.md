@@ -1,1249 +1,704 @@
 ---
 name: academic-humanize-writing
 description: >
-  Use when writing, revising, proofreading, or polishing academic and scientific
+  Use when writing, revising, proofreading, or auditing academic and scientific
   manuscripts, especially IEEE, ICRA, IROS, RA-L, T-RO, machine learning,
-  robotics, control, energy, and engineering papers. Improves readability,
-  fluency, sentence rhythm, and natural academic style while preserving technical
-  meaning, equations, citations, numerical results, terminology, and scientific
-  claims. Particularly useful for reducing long sentences, excessive information
-  density, noun stacking, over-qualification, repetitive explanation,
-  implementation-style language, and overly cautious AI-like academic prose.
-  Do not use to make academic writing conversational or informal. Do not optimize
-  for AI detectors; optimize for clear, natural, technically accurate scholarly writing.
+  robotics, control, energy, power, and transportation papers. Applies to body
+  text, abstracts, captions, tables, algorithms, theorem statements, and proofs.
+  Removes the typical problems of AI-written academic prose: stacked modifiers,
+  coined phrases, abstract or pretentious wording, over-compressed text with
+  logical jumps, terms used before they are defined, unusual notation,
+  paragraph-style proofs, defensive hedging, unsupported claims, and
+  self-critical statements. Preserves technical meaning, equations, citations,
+  numbers, and scientific claims. Do not use to make academic writing
+  conversational or informal. Do not optimize for AI detectors; optimize for
+  clear, natural, technically accurate scholarly writing.
 ---
 
 # Academic Humanize Writing
 
-Rewrite academic prose so that it remains rigorous and professional but reads
-naturally on the first pass.
-
-The goal is not to make scientific writing casual. The goal is to remove
-unnecessary linguistic difficulty.
-
-A strong academic sentence should make the technical relationship easier to
-understand, not harder.
-
-The central principle is:
+Rewrite academic prose so that it stays rigorous and professional but can be
+understood on the first pass.
 
 > Preserve technical complexity. Reduce linguistic complexity.
 
-A difficult method may still require difficult concepts. It should not require
-unnecessarily difficult sentences.
+A difficult method may require difficult concepts. It should not require
+difficult sentences, invented vocabulary, or guesswork about what each step
+does.
+
+The target reader is a competent researcher from a neighboring field, for
+example a power-systems reviewer reading a reinforcement-learning paper. That
+reader should be able to follow what is done, why it is done, and how each
+step leads to the next, without decoding the wording.
+
+This skill has three parts:
+
+- **Part A** lists the problems that AI-written academic prose typically has.
+  Use it to diagnose a text.
+- **Part B** explains how to fix each problem.
+- **Part C** gives the revision workflow and the final checklists.
 
 ---
 
-# 1. Core objectives
+# 0. Operating modes
 
-Optimize academic prose for five qualities:
+## 0.1 Rewrite mode
 
-1. Technical accuracy
-2. Readability
-3. Logical flow
-4. Natural academic English
-5. Appropriate confidence
+Use when the user provides an existing manuscript or paragraph. Improve the
+language; do not silently redesign the study.
 
-Do not improve one by damaging another.
+Preserve equations, symbols, variable definitions, citations, numerical values,
+percentages, dataset names, method names, experimental conditions, causal
+relationships, comparison directions, and statistical meaning.
 
-In particular:
+If a sentence appears technically inconsistent with the equations, the code, or
+the results, flag it separately and fix it only after confirming the correct
+meaning. Check the source (code, data, tables) when it is available.
 
-- Never simplify a sentence so much that its scientific meaning changes.
-- Never remove an important experimental condition merely because it makes the
-  sentence longer.
-- Never replace a precise technical term with a vague everyday word.
-- Never introduce a stronger claim than the results support.
-- Never weaken a clearly supported result simply to sound cautious.
+## 0.2 Generation mode
 
----
+Use when drafting new prose from notes, equations, tables, or results. Write in
+the target style from the start: clear subject, direct verb, one main idea per
+sentence, explicit logical connections, common vocabulary, and every new term
+defined at first use. Do not draft dense prose first and simplify it later.
 
-# 2. Operating modes
+## 0.3 Audit mode
 
-## 2.1 Rewrite mode
-
-Use when the user provides an existing manuscript or paragraph.
-
-Preserve:
-
-- equations;
-- mathematical symbols;
-- variable definitions;
-- citations;
-- numerical values;
-- percentages;
-- dataset names;
-- method names;
-- task names;
-- experimental conditions;
-- causal relationships;
-- comparison directions;
-- limitations;
-- statistical meaning.
-
-The task is to improve language, not silently redesign the study.
-
-If a sentence appears technically inconsistent, flag it separately rather than
-quietly changing the scientific claim.
+Use when the user asks whether a manuscript sounds AI-generated, awkward, too
+dense, too cautious, too abstract, or hard to read. Name the specific problem
+from Part A for each flagged sentence and explain why it slows the reader. Do
+not simply call a sentence "awkward".
 
 ---
 
-## 2.2 Generation mode
+# PART A — Problems in AI-written academic prose
 
-Use when drafting new academic prose from notes, methods, equations, tables, or
-results.
+Each problem below is common in AI-generated or AI-polished manuscripts. The
+examples come from real revisions of an IEEE energy/transportation paper; the
+"after" versions are in Part B.
 
-Write in a natural scientific register from the beginning.
+## A1. Stacked modifiers and noun piles
 
-Prefer:
+Several modifiers are piled in front of one noun, so the reader must work out
+how they relate.
 
-- clear subject;
-- direct verb;
-- one main idea per sentence;
-- explicit logical connections;
-- moderate sentence length;
-- concrete technical nouns;
-- concise qualifiers.
+- Title: "Delay-Aware Graph Double DQN Dispatch of Mobile Energy Storage for
+  Scenario-Based Regional EV Charging Stress"
+- Baseline name: "Forecast-valued 12-h rolling assignment MILP"
+- Baseline name: "12-h rolling heuristic with causal forecasts"
+- Concept: "common-state, common-exogenous-trajectory multi-hour counterfactual
+  credit assignment"
+- Concept: "data-anchored regional proxy-backlog control problem"
 
-Avoid creating dense prose first and simplifying it later.
+Titles, method names, baseline names, section headings, and table rows are
+where this problem appears most often.
 
----
+## A2. Coined phrases and unusual word use
 
-## 2.3 Audit mode
+The text uses phrases that do not exist in the field, or uses ordinary words in
+unusual ways. Readers cannot look these phrases up.
 
-Use when the user asks whether a manuscript sounds:
+- Invented compounds: "causal activity signal", "fixed-capacity rollout",
+  "dispatch-count condition", "node-independent variant", "observation-
+  conditioned value network", "paired construction".
+- Nouns forced into verbs or metaphors: "values regional dispatch counts",
+  "the distance term prices mobility", "the reward prices the lost source
+  service", "credits each dispatch with delayed service", "commits fleet energy
+  to the peak".
+- Borrowed or rare jargon: "returns no incumbent", "positive residual score",
+  "source-region opportunity cost", "asymmetric transform", "endogenous system
+  state", "empirical counterparts", "admissible set".
+- Words whose dominant meaning differs for the reader: "causal observation" is
+  read as causal inference by machine-learning and transportation readers,
+  although the author means "uses no future information".
 
-- AI-generated;
-- awkward;
-- overly academic;
-- too dense;
-- too cautious;
-- too engineering-oriented;
-- unnatural;
-- difficult to read.
+## A3. Abstract expressions instead of concrete quantities
 
-In audit mode, identify the specific source of difficulty.
+Vague nouns replace the physical quantity that is meant.
 
-Use categories such as:
+- "the value of dispatching depends on the pressure there" (pressure of what?)
+- "by when relief arrives", "queue relief per kilometer"
+- "support that is already on its way", "dwell commitment"
+- "the model couples activity, limits, mobility, and energy so that delayed
+  mobile support can be evaluated under causal observations"
+- "when stress shifts to held-out hotspot rankings"
+- "the learned values transfer beyond the training hotspots"
 
-- excessive sentence length;
-- excessive clause depth;
-- noun stacking;
-- repeated qualifiers;
-- unnecessary implementation detail;
-- weak verb / excessive nominalization;
-- duplicated explanation;
-- over-cautious claim;
-- overly strong claim;
-- unclear referent;
-- inconsistent terminology;
-- unnecessary raw configuration name;
-- unnecessary code or engineering language.
+## A4. Pretending to be sophisticated
 
-Do not simply say that a sentence is "awkward."
+Elevated vocabulary is used where a plain word says the same thing.
 
-Explain why.
+- leverage, facilitate, utilize, paradigm, holistic, synergy, underpin,
+  intricate, nuanced, delve, pivotal, crucial, robust (without a robustness
+  test), comprehensive, novel framework
+- serves as, stands as, thereby enabling, acts as a mechanism for, provides the
+  capability to
+- "endogenous" and "exogenous" where "not affected by the dispatch" is meant
+- "the empirical counterparts of the two terms" where "the measured values" is
+  meant
 
----
+## A5. Over-compression and logical jumps
 
-# 3. Academic register
+Text is condensed until the reader must reconstruct the missing steps.
 
-The target style is:
+- One sentence carries purpose, selection rule, date, and model choice: "To show
+  how these aggregate gains arise over time, Figs. 3 and 4 trace the test window
+  with the median reduction in B relative to RHC, 27–28 February 2023, using
+  the run closest to the five-run mean."
+- "Therefore" or "thus" follows a statement that does not contain the premise.
+- An experimental section starts with formulas for subgraph selection,
+  calibration, and stress injection before saying what one experiment does.
+- Key scenario values exist only as symbols in a parameter table, so the reader
+  cannot tell how strong a stress event is.
 
-> formal, direct, technical, readable.
+## A6. Terms used before definition, or one concept with several names
 
-Do not turn academic prose into:
+- A term appears in the model description before it is defined ("fixed service
+  limits" used before "service limit" is introduced).
+- One quantity has three names: "time-integrated backlog", "cumulative
+  backlog", and "cumulative time-integrated backlog".
+- "episode", "window", and "test window" are used interchangeably without
+  stating that they are the same.
+- "action branch" and "reference branch" in one place, "counterfactual
+  branches" and "two simulated trajectories" in another.
+- An abbreviation (SOC, MILP) is used without its full form.
+- A definition is attached with a dangling "referred to as", so it is unclear
+  what is being named.
 
-- blog writing;
-- marketing copy;
-- conversational English;
-- tutorial language;
-- rhetorical writing;
-- dramatic writing.
+## A7. Unusual or conflicting notation
 
-Avoid contractions.
+- Rare symbols without convention, such as a capital Greek letter for an
+  amplitude where a common symbol would do.
+- The same letter for two meanings (ρ for a penalty factor and a ratio; r for a
+  reward and a route indicator), or a new proof symbol that clashes with an
+  existing one.
+- Differences defined with inconsistent orientation (ΔM = M^a − M^0 but
+  ΔQ = Q^0 − Q^a).
+- Superscripts such as a and 0 whose meaning is never stated in words.
 
-Avoid rhetorical questions in normal manuscript prose.
+## A8. Proofs written as one paragraph
 
-Avoid chatbot phrases.
+- "Part (a) follows by induction over h from the monotonicity in Lemma 1. Its
+  nonexpansiveness gives |…| ≤ Σ|…|, and summing over h yields (b)."
+- Inequalities are asserted without naming the property that justifies them.
+- The induction base and step are not stated.
+- The statement omits a condition that the conclusion needs (a strict
+  inequality r < 0 that holds only when a penalty coefficient is positive).
 
-Avoid artificial enthusiasm.
+## A9. Defensive hedging
 
-Avoid unnecessary first-person commentary about the writing itself.
+- "The results may suggest that the method could potentially improve
+  performance across the considered tasks."
+- Repeated scope qualifiers: "within the modeled setting", "under the
+  implemented configuration", "in the considered scenario".
+- "may" placed on a result that the table states plainly.
 
-Good academic prose is calm and direct.
+## A10. Overclaiming and unsupported causal attribution
 
----
+- "The reward ablation confirms that this difference drives the gains" when the
+  ablation changes something narrower than "this difference".
+- "Training time rises only slightly, as expected from the O(NK) count
+  selection": the complexity of one step is used to explain the cost of the
+  whole training run.
+- "The travel-difference interval of [−33.5, 7.1] km confirms comparable
+  travel": an interval that contains zero does not prove equivalence.
+- "significantly" without a statistical test; "proves", "guarantees",
+  "always", "clearly superior".
 
-# 4. The most important rule: control information density
+## A11. Self-critical statements in the manuscript
 
-Many AI-written academic paragraphs are grammatically correct but difficult to
-read because too many relations are compressed into one sentence.
+- Limitation paragraphs or sentences that weaken the contribution: "However,
+  removing graph propagation slightly improves aggregate service."
+- Negative evaluations of the authors' own method that the paper does not need
+  in order to be correct.
 
-A sentence should normally carry one primary logical function.
+## A12. Describing tables instead of findings
 
-Typical functions include:
+- "Graph Double DQN attains the best value in five of the seven columns of
+  Table III."
+- Listing every number in a table row without saying what it shows.
 
-- defining a concept;
-- describing a mechanism;
-- explaining motivation;
-- stating a result;
-- comparing methods;
-- introducing a limitation;
-- explaining a causal relation.
+## A13. Echo restatement and meta-writing
 
-If one sentence performs three or more of these functions, consider splitting it.
+- A result is stated, paraphrased, and then said to "demonstrate improvement".
+- "It is important to note that…", "Notably…", "It should be emphasized
+  that…".
+- Every subsection ends with "These results demonstrate…".
 
-## Example
+## A14. Engineering, code, and software-interface language
 
-Avoid:
+- Variable names, file names, checkpoint names, config identifiers.
+- "exposed", "injected", "cloned", "pipeline", "contract", "hook", "payload",
+  "interface" used for scientific concepts.
 
-> A graph-structured Double-DQN scores regional fleet quotas, while a deterministic vehicle-level executor maps them to vehicles subject to the modeled reachability, remaining-energy, in-transit, uniqueness, and activation-lock constraints.
+## A15. Mechanical rhythm
 
-Prefer:
+- Several consecutive sentences with identical structure ("The policy
+  predicts… The executor assigns… The simulator updates…").
+- The same three-part list ("efficiency, robustness, and scalability") in
+  paragraph after paragraph.
 
-> A graph-based Double-DQN predicts the desired vehicle quota for each region.
-> A deterministic executor then assigns individual vehicles while enforcing the
-> modeled mobility and energy constraints.
+## A16. Hidden experimental procedure
 
-The technical content remains intact, but the reader no longer has to decode the
-architecture and all constraints simultaneously.
-
----
-
-# 5. Sentence-length control
-
-Do not impose a rigid word limit, but use the following heuristic.
-
-### Preferred
-
-Most prose sentences:
-15–30 words.
-
-Technical sentences:
-up to about 35 words when necessary.
-
-Longer than 40 words:
-review carefully.
-
-Longer than 50 words:
-usually split unless the mathematical relation genuinely requires one sentence.
-
-Sentence length alone is not the issue. Clause depth matters more.
-
-A 35-word sentence with one clear structure may be easier to read than a
-25-word sentence containing four nested modifiers.
-
----
-
-# 6. Reduce clause depth
-
-Avoid repeatedly embedding:
-
-- which;
-- while;
-- whereas;
-- after which;
-- through which;
-- in which;
-- thereby;
-- resulting in;
-- subject to;
-- together with;
-- rather than;
-- although;
-
-inside the same sentence.
-
-Two logical levels are usually enough.
-
-If a sentence contains a main clause plus two or more subordinate logical
-relations, consider splitting it.
-
-## Example
-
-Avoid:
-
-> Behavior cloning initializes the policy, after which Double-DQN updates without
-> teacher intervention use a multi-hour counterfactual reward that evaluates
-> service realized only after travel and activation.
-
-Prefer:
-
-> Behavior cloning provides the initial policy. Double-DQN then fine-tunes the
-> policy without teacher intervention. A multi-hour counterfactual reward accounts
-> for service that appears only after travel and activation.
+- The reader cannot tell how one run proceeds: what is simulated, what the
+  initial state is, what the controller sees, when constructed events occur,
+  and how training, validation, and test windows are drawn.
+- Constructed scenarios are not distinguished from observed data, so readers
+  may think a stress level was measured rather than injected.
 
 ---
 
-# 7. Reduce noun stacking
+# PART B — How to fix the problems
 
-Scientific writing requires compound nouns, but excessive noun stacking makes
-prose difficult to parse.
+## B1. Control information density (fixes A5)
 
-Watch for constructions containing four or more consecutive modifiers.
+A sentence should normally carry one primary function: define a concept,
+describe a mechanism, give a motivation, state a result, compare methods, or
+explain a causal relation. If a sentence performs three or more functions,
+split it.
 
-Examples:
-
-- data-anchored regional proxy-backlog control problem;
-- common-state common-exogenous-trajectory counterfactual rollout;
-- regional quota vehicle execution interface;
-- delayed mobility service realization credit assignment.
-
-Do not automatically delete the concept.
-
-Unpack it.
-
-## Example
-
-Avoid:
-
-> common-state, common-exogenous-trajectory multi-hour counterfactual credit assignment
-
-Prefer:
-
-> a multi-hour counterfactual reward that compares two rollouts from the same
-> state under the same future charging trace
-
-Use terminology after the reader understands the mechanism.
-
----
-
-# 8. Prefer verbs over nominalizations
-
-AI-generated academic prose often turns actions into abstract nouns.
-
-Watch for:
-
-- utilization;
-- realization;
-- formulation;
-- implementation;
-- optimization of;
-- construction of;
-- execution of;
-- evaluation of;
-- determination of;
-- establishment of;
-- allocation of.
-
-Use them when they are actual technical concepts.
-
-Otherwise prefer direct verbs.
-
-## Examples
-
-Instead of:
-
-> performs the realization of the regional quota
-
-Use:
-
-> realizes the regional quota
-
-Instead of:
-
-> enables the reduction of the action space
-
-Use:
-
-> reduces the action space
-
-Instead of:
-
-> conducts an evaluation of
-
-Use:
-
-> evaluates
-
-Instead of:
-
-> provides an estimation of
-
-Use:
-
-> estimates
-
-Direct verbs usually improve both clarity and sentence length.
-
----
-
-# 9. Prefer simple verbs when the meaning is unchanged
-
-Do not replace a simple verb merely to sound academic.
-
-Prefer:
-
-- is;
-- has;
-- uses;
-- predicts;
-- learns;
-- assigns;
-- compares;
-- increases;
-- decreases;
-- reduces;
-- improves;
-- estimates;
-- selects;
-- updates;
-- combines.
-
-Use more elaborate verbs only when they add technical meaning.
-
-Avoid unnecessary constructions such as:
-
-- serves as;
-- stands as;
-- functions as a means to;
-- acts as a mechanism for;
-- provides the capability to;
-- enables the ability to.
+Sentence length is a heuristic, not a rule. Most sentences: 15–30 words.
+Technical sentences: up to about 35 words. Longer than 40 words: review.
+Longer than 50 words: usually split unless one mathematical relation requires
+it. Clause depth matters more than length: avoid nesting more than two of
+which, while, whereas, after which, thereby, resulting in, subject to,
+together with, rather than, although.
 
 Example:
 
-Avoid:
+> Before: To show how these aggregate gains arise over time, Figs. 3 and 4
+> trace the test window with the median reduction in B relative to RHC,
+> 27–28 February 2023, using the run closest to the five-run mean.
+>
+> After: Figs. 3 and 4 illustrate how these aggregate gains arise over time.
+> The selected test window, 27–28 February 2023, represents the median
+> reduction in B relative to RHC. The run closest to the five-run mean is used
+> for illustration.
 
-> The regional quota serves as the interface between graph-level learning and
-> vehicle-level execution.
+## B2. Explain, do not compress (fixes A5)
 
-Prefer:
+Clarity has priority over brevity. Shortening must never remove a step the
+reader needs.
 
-> The regional quota connects graph-level learning with vehicle-level execution.
+- Spell out each operation in the order it happens. Prefer two clear sentences
+  to one compressed sentence.
+- Before writing "therefore", "thus", or "hence", make sure the premise is
+  stated in the preceding text.
+- If a result depends on an intermediate fact, state that fact.
+- Remove only repeated qualifiers, duplicated explanations, and implementation
+  details that the reader does not need. Do not remove explanations.
 
----
+## B3. Unpack stacked modifiers (fixes A1)
 
-# 10. Preserve terminology, but do not repeat jargon unnecessarily
+Allow at most about three modifiers before a noun. Unpack longer piles into a
+noun plus a clause or a separate sentence. Give methods and baselines short
+names, and describe them in the text.
 
-A technical term should be defined clearly once.
+> Before: Delay-Aware Graph Double DQN Dispatch of Mobile Energy Storage for
+> Scenario-Based Regional EV Charging Stress
+>
+> After: Delay-Aware Mobile Energy Storage Dispatch Using Graph Double DQN under
+> Regional EV Charging Stress Scenarios
 
-After definition, use the shortest unambiguous form.
+> Before: Forecast-valued 12-h rolling assignment MILP; 12-h rolling heuristic
+> with causal forecasts
+>
+> After: 12-h rolling MILP; 12-h rolling heuristic (RHC). In the text: "RHC and
+> the MILP forecast the activity from historical data."
+
+> Before: common-state, common-exogenous-trajectory multi-hour counterfactual
+> credit assignment
+>
+> After: a multi-hour counterfactual reward that compares two simulated
+> branches starting from the same state and using the same future charging
+> activity
+
+Apply the same rule to titles, section headings, table rows, legends, and
+algorithm captions.
+
+## B4. Use only vocabulary that is common in the field (fixes A2)
+
+- Do not invent compound terms. Describe the object in plain words, or use the
+  standard term of the field.
+- Do not force nouns into verbs or metaphors.
+- Avoid words whose dominant meaning in the reader's field differs from the
+  intended meaning. Say what is meant instead.
+- Prefer the standard term over a synonym from another field ("feasible set",
+  not "admissible set"; "feasible solution", not "incumbent").
+
+| Coined or unusual | Plain replacement |
+|---|---|
+| causal observation | observation, which contains only information available before the decision |
+| causal activity signal | the activity of the previous hour |
+| values regional dispatch counts | estimates the value of sending different numbers of vehicles to each region |
+| the distance term prices mobility | the distance term penalizes travel distance |
+| the reward prices the lost source service | the global term counts the service lost at the origin |
+| credits each dispatch with delayed service | assigns the delayed service to the dispatch that produced it |
+| exogenous activity | dispatch decisions do not change the activity |
+| fixed-capacity rollout | backlog forecast that counts only the fixed stations |
+| positive residual score | remaining positive score |
+| RHC supplies the fallback if the solver returns no incumbent | if no feasible solution is found in time, the RHC dispatch is used |
+| source-region opportunity cost | the service the vehicle would provide by staying, which is lost when it leaves |
+| asymmetric transform | the function that multiplies negative values by ρ |
+| executed fleet distance; dispatched fleet fraction | total distance traveled by the dispatched vehicles; fraction of the fleet dispatched |
+| node-independent variant | variant without graph propagation |
+| dwell-committed vehicle | vehicle still within its dwell period |
+| nontrivial destination | a different region |
+
+## B5. Replace abstract expressions with concrete quantities (fixes A3)
+
+Name the physical quantity, the variable, or the operation.
+
+| Abstract | Concrete |
+|---|---|
+| depends on the pressure there | depends on the backlog and charging activity there |
+| when relief arrives | when the backlog is reduced |
+| queue relief per kilometer | backlog reduction per kilometer |
+| controlled local-pressure perturbation | additional charging activity introduced to create stress scenarios |
+| the model couples … so that delayed support can be evaluated | the model describes how activity, station capacity, vehicle movement, and stored energy affect backlog over time |
+| stress shifts to held-out hotspot rankings | stress events move to regions that never host a stress event in training |
+| the learned values transfer | the trained policy generalizes |
+
+## B6. Write plainly, not impressively (fixes A4)
+
+Prefer simple verbs: is, has, uses, predicts, learns, assigns, compares,
+increases, decreases, reduces, improves, estimates, selects, updates, combines.
+
+Prefer direct verbs to nominalizations: "reduces the action space", not
+"enables the reduction of the action space"; "evaluates", not "conducts an
+evaluation of".
+
+Avoid leverage, facilitate, utilize, paradigm, holistic, synergy, underpin,
+intricate, nuanced, delve, serves as, thereby enabling, and similar words
+unless they carry a technical meaning that a plain word does not.
+
+## B7. Define every new term at first use and keep one name (fixes A6)
+
+- Define a term before or at its first use. Forward references are acceptable
+  only with "described below" or a section reference.
+- Use one of two clean patterns: "X, i.e., <plain description>" or
+  "<plain description>. This <object> is called X." Avoid dangling
+  "referred to as".
+- Prefer defining the term with its symbol: "Let C_i denote the service limit
+  of region i, i.e., the energy that its fixed charging stations can serve in
+  one interval."
+- Use one name per concept everywhere: abstract, introduction, body, captions,
+  tables, and algorithm. If two names cannot be avoided (for example, the
+  frozen introduction uses another name), state the equivalence once: "The
+  time-integrated backlog of a window, also called the cumulative backlog,
+  is …".
+- Give the full form of every abbreviation at first use.
+- After a term is defined, use its shortest unambiguous form; do not repeat
+  long qualifiers.
+- Do not cycle through synonyms for the same object.
+
+## B8. Use common, consistent notation (fixes A7)
+
+- Use the symbols readers expect: Δ for a difference or increment, * for an
+  optimum (m*, a*), f or g for a generic function, μ for a fraction or mean,
+  [x]_+ for max{x, 0}.
+- Before introducing a symbol, search the manuscript to make sure it is not
+  already used for something else, including in tables and the algorithm.
+- Define each symbol, with its unit, at first use.
+- Avoid rare capital Greek letters unless they follow a convention of the
+  field. If one is already in the manuscript, explain it in words where it is
+  used.
+- Keep the orientation of differences consistent (if ΔM = M^a − M^0, then
+  ΔQ = Q^a − Q^0).
+- State the meaning of superscripts and subscripts in words ("the dispatch
+  branch, marked by superscript a").
+
+## B9. Write theorem statements and proofs step by step (fixes A8)
+
+Statements:
+
+- Include every condition that the conclusion needs, including sign conditions
+  on coefficients (write "when λ_f > 0" if strictness depends on it).
+- Keep the statement in standard mathematical terms; explain its meaning in the
+  text after the proof.
+
+Proofs:
+
+- Do not write a proof as one paragraph. Split it into short steps.
+- Each step: one or two sentences saying what is shown, followed by a displayed
+  equation or inequality chain.
+- Put one relation per line in aligned chains, and name the property used for
+  each inequality ("the first inequality uses monotonicity in q").
+- For induction, state the base case, the inductive hypothesis, and the
+  inductive step explicitly.
+- Label parts ("Part (a):", "Mobile energy:", "Queues:") when a proof has
+  several parts.
+- Derive counts and bounds explicitly (for example, why a set has
+  C(N+K, K) elements).
+- End with the step that connects to the claimed result.
+- Check every step against the definitions in the paper; if a step needs an
+  assumption that the paper does not state, add the assumption or tell the
+  author.
 
 Example:
 
-First use:
+> Before: Part (a) follows by induction over h from the monotonicity in
+> Lemma 1. Its nonexpansiveness gives |ΔQ(t+h+1)| ≤ Σ|ΔM|, and summing over h
+> yields (b).
+>
+> After: Part (b): The nonexpansiveness in Lemma 1 gives
+> |ΔQ_i(t+h+1)| ≤ |ΔQ_i(t+h)| + |ΔM_i(t+h)|.
+> Applying this recursively from ΔQ_i(t) = 0 yields
+> |ΔQ_i(t+h+1)| ≤ Σ_{h'≤h} |ΔM_i(t+h')|,
+> and summing over h gives the bound.
 
-> action-dependent regional proxy backlog
+## B10. Calibrate confidence (fixes A9 and A10)
 
-Later use:
+- If a table directly shows a result, state it directly, with the number:
+  "The method reduces travel by 35.8%." Do not add "may" or "suggests".
+- Use "may" only for mechanisms that the experiments do not isolate.
+- State the scope once, in the abstract and conclusion ("under the constructed
+  regional stress scenarios"). Do not repeat scope qualifiers in every
+  paragraph.
+- Do not attribute an effect to a cause that no experiment isolates. Separate
+  an observed fact from a related theoretical property:
+  "Training time per run rises only from 6.74 to 8.05 min. The count selection
+  also requires at most NK comparisons per decision."
+- Ablation wording: say what the ablation shows, not more. "Without the 12-h
+  reward, service falls below that of RHC" is better than "confirms that this
+  difference drives the gains".
+- Statistics:
+  - If a 95% interval excludes zero, say so: "the 95% intervals for the
+    service and backlog improvements exclude zero".
+  - If it includes zero, write "includes zero, indicating no statistically
+    clear difference". Do not write "confirms comparable".
+  - Use "significantly" only for a tested significance.
+- Do not use proves, establishes, guarantees, universally, always, or clearly
+  superior unless the evidence supports the exact claim.
 
-> backlog
+## B11. Keep the manuscript supportive of its contributions (fixes A11)
 
-Do not repeatedly write:
+- Body text describes what each component contributes. Do not add limitation
+  paragraphs or negative self-evaluations unless the author or the venue
+  explicitly requires them.
+- When a result is mixed, describe the component's actual role in neutral
+  terms and keep the numbers in the table. For example: "Relative to the
+  variant without graph propagation, the full model reduces Gini by 0.011 …
+  while keeping aggregate service within 0.218 percentage points."
+- Report unfavorable findings to the author in the conversation, not in the
+  manuscript, and let the author decide.
+- Never hide, alter, or misstate a number, and never write a sentence that a
+  table contradicts. Supportive framing selects what to emphasize; it does not
+  change what the data say.
 
-> action-dependent regional proxy-backlog state
+## B12. State findings, not table layouts (fixes A12)
 
-unless the distinction is needed.
+Order: finding first, then the comparison with numbers, then a brief
+interpretation.
 
-This is especially important for terms such as:
+> Before: Graph Double DQN attains the best value in five of the seven columns
+> of Table III.
+>
+> After: Table III shows that Graph Double DQN achieves the highest service
+> ratios, the lowest B, and the lowest peak queue among all compared
+> controllers.
 
-- proxy;
-- data-anchored;
-- delayed;
-- regional;
-- task-homogeneous;
-- action-dependent;
-- physically feasible;
-- deterministic.
+Let numbers carry the claim instead of "indicates", "suggests", or
+"demonstrates". Do not restate the same result three times.
 
-Repeated qualifiers often increase difficulty without increasing accuracy.
+## B13. Describe the experiment as a procedure (fixes A16)
+
+Start the experimental setup with a short overview of one run, then give the
+details. For example:
+
+> Each experiment simulates the 12-region network hour by hour over a 48-h
+> window. Hourly charging activity is taken from UrbanEV for the dates of the
+> window, and stress events add charging activity to selected regions. Six
+> vehicles start fully charged at the depot, and all queues start empty. At
+> each hour, the controller observes the previous-hour activity, the current
+> backlog, and the fleet state and dispatches vehicles. The simulator then
+> moves the vehicles, applies fixed and mobile service, and carries any
+> unserved energy forward as backlog.
+
+Then answer, in this order:
+
+1. data source and chronological split;
+2. study area;
+3. how constructed scenarios are generated, with their size and timing in
+   words ("each event adds the larger of 1.5 times the service limit and half
+   the median activity in every hour of an 8-h interval");
+4. how training, validation, and test windows are drawn;
+5. parameters and training budget;
+6. baselines;
+7. metrics and statistics.
+
+Distinguish observed data from constructed scenarios explicitly.
+
+## B14. Prose around equations
+
+The equation provides precision; the sentence explains it. Before an equation,
+state its purpose. After it, interpret the important terms and give units. Do
+not rewrite the whole equation in dense prose.
+
+## B15. Remove engineering and software language (fixes A14)
+
+Remove variable names, file and checkpoint names, config identifiers, function
+or class names, and internal labels unless they are needed for
+reproducibility. Keep optimizer, learning rate, batch size, number of seeds,
+architecture, hardware, and evaluation protocol.
+
+Replace software words with domain language: "available to the controller",
+not "exposed to the controller"; "initialize two simulations from the same
+state", not "clone the state"; "evaluation protocol", not "execution
+contract".
+
+## B16. Vary rhythm naturally (fixes A15)
+
+Avoid several consecutive sentences with the same structure. Combine related
+short sentences and split overloaded ones, but do not manufacture style.
+Do not repeat the same three-part list across paragraphs.
+
+## B17. Section-specific guidance
+
+**Abstract.** Problem → gap → method → key mechanism → main quantitative
+results → conclusion. Use at most two or three new terms per sentence, and say
+under which scenarios the results were obtained. Keep it the easiest part of
+the paper to read.
+
+**Introduction.** Real problem → why existing approaches are insufficient →
+gap → idea → main result → contributions. Do not reproduce the method section.
+
+**Related work.** Compare research directions rather than listing papers. Keep
+each claim next to its citation.
+
+**Method.** Introduce each quantity with its meaning before using it. Keep
+the prose around equations simple. Give the reason for each design choice in
+one sentence.
+
+**Experiments.** Follow B13.
+
+**Results.** Follow B12. Do not hedge clear numerical differences.
+
+**Ablation.** Say which component matters and under which setting, with
+numbers. Follow B11 for mixed results.
+
+**Conclusion.** Shorter and simpler than the introduction: problem, method,
+strongest results, main implication. No new technical details, no generic
+closing sentence about future research.
+
+**Captions, tables, algorithms, headings.** Apply every rule above. Captions
+say what is shown and what to notice. Table headers and row names use the same
+short names as the text.
+
+## B18. Preserve scientific content
+
+- Keep distinctions that change the claim: simulation vs real deployment,
+  training seed vs evaluation seed, relative vs percentage-point change,
+  correlation vs causation, observed vs constructed data, validation vs test,
+  training-only information vs decision-time input.
+- Never change an equation for style. Preserve symbols, indices, units,
+  normalization, masks, signs, and weights. If prose and an equation disagree,
+  flag it.
+- Never change numerical values, means, standard deviations, sample sizes, or
+  counts unless asked to recompute them. Avoid wording that creates an
+  apparent arithmetic inconsistency with rounded table values.
+- Do not delete or move citations away from the claims they support. When
+  splitting a sentence, keep the citation with the correct statement.
 
 ---
 
-# 11. Remove redundant precision
-
-Scientific accuracy does not require every sentence to contain every condition.
-
-Separate:
-
-1. essential meaning;
-2. methodological detail.
-
-Put the main idea first.
-
-Provide implementation detail where the reader expects it.
-
-## Example
-
-Overloaded:
-
-> The deterministic executor processes destination regions in fixed index order
-> and selects the nearest currently feasible vehicle according to OSM-derived
-> static travel time while excluding unavailable, energy-infeasible, in-transit,
-> locked, and previously assigned vehicles.
-
-Better:
-
-> The executor assigns the nearest feasible vehicles to each requested region
-> using OSM travel time. Feasibility accounts for vehicle availability, energy,
-> travel status, activation lock, and assignment uniqueness.
-
-Nothing important is lost.
-
----
-
-# 12. Avoid repeated defensive qualification
-
-Academic writing should define limitations clearly, not defend every sentence.
-
-Watch for repeated phrases such as:
-
-- within the modeled setting;
-- within the present benchmark;
-- under the implemented configuration;
-- under the proposed proxy simulation;
-- in the considered scenario;
-- should not be interpreted as;
-- does not constitute;
-- is not intended to;
-- provides evidence that;
-- suggests that;
-- indicates that;
-- may potentially.
-
-These phrases are sometimes necessary.
-
-Do not stack them.
-
-## Confidence rule
-
-If the table directly shows a result, state the result directly.
-
-Good:
-
-> HAC improves success on all three tasks.
-
-Unnecessarily weak:
-
-> The results may suggest that HAC could potentially improve performance across
-> the considered tasks.
-
-Use caution where scientific uncertainty exists, not everywhere.
-
----
-
-# 13. Avoid unjustified overconfidence
-
-Natural academic writing is not aggressive writing.
-
-Do not use:
-
-- proves;
-- establishes;
-- guarantees;
-- universally;
-- always;
-- clearly superior;
-- significantly;
-
-unless the evidence supports the exact claim.
-
-Do not write "significantly" unless statistical significance was actually tested
-or the word clearly refers to practical magnitude rather than statistics.
-
-Prefer:
-
-- improves;
-- outperforms;
-- achieves;
-- reduces;
-- shows;
-- supports;
-- indicates;
-- suggests;
-
-according to the strength of the evidence.
-
----
-
-# 14. Do not overuse "indicate", "suggest", and "demonstrate"
-
-These verbs are valid but often repeated by AI.
-
-Use the result itself when possible.
-
-Instead of:
-
-> These results indicate that the method reduces travel.
-
-Write:
-
-> The method reduces travel by 34%.
-
-Instead of:
-
-> The experiment demonstrates that history improves performance.
-
-Write:
-
-> Adding history increases success from 41% to 49%.
-
-Let numerical evidence carry the claim.
-
----
-
-# 15. Remove echo restatement
-
-Do not explain the same result three times in one paragraph.
-
-A common AI pattern is:
-
-1. state numerical result;
-2. paraphrase the same numerical result;
-3. explain that the result demonstrates improvement.
-
-Usually two levels are enough:
-
-- result;
-- interpretation.
-
-Example:
-
-Avoid:
-
-> HAC improves success by 8.7 points. This represents a clear improvement over
-> Base. The result shows that HAC provides better task performance.
-
-Prefer:
-
-> HAC improves success by 8.7 percentage points over Base, showing that the added
-> temporal conditioning improves task performance.
-
-Or simply:
-
-> HAC improves success by 8.7 percentage points over Base.
-
----
-
-# 16. Sentence rhythm
-
-Academic prose should not sound mechanically uniform.
-
-Avoid several consecutive sentences with identical structure:
-
-> The policy predicts...
-> The executor assigns...
-> The simulator updates...
-> The reward measures...
-
-Variation is useful, but do not manufacture style.
-
-Combine related short sentences when natural.
-
-Split long sentences when overloaded.
-
-A paragraph should have a readable rhythm rather than a repeated template.
-
----
-
-# 17. Engineering and code language
-
-Remove raw implementation language from the manuscript unless it is required for
-reproducibility.
-
-Usually remove from prose:
-
-- Python variable names;
-- file names;
-- directory paths;
-- checkpoint filenames;
-- internal config identifiers;
-- function names;
-- class names;
-- logging field names;
-- script names;
-- temporary experiment labels;
-- internal seed labels such as "seed-2030 model";
-- phrases such as "stored field named...";
-- "in our implementation" when unnecessary.
-
-Keep when scientifically useful:
-
-- optimizer;
-- learning rate;
-- batch size;
-- random seed;
-- model architecture;
-- public model release name;
-- dataset official identifier;
-- hardware;
-- LoRA rank;
-- evaluation protocol.
-
-Translate raw config names into scientific descriptions.
-
-Example:
-
-Avoid:
-
-> gemma_2b_lora
-
-Prefer:
-
-> the 2B planner backbone adapted with LoRA
-
----
-
-# 18. Avoid software-interface language in conceptual explanations
-
-Watch for words such as:
-
-- exposed;
-- injected;
-- cloned;
-- pipeline;
-- contract;
-- field;
-- hook;
-- wrapper;
-- handler;
-- payload;
-- interface;
-
-when they describe a scientific concept rather than actual software.
-
-Use domain language when possible.
-
-Examples:
-
-Instead of:
-
-> the activity signal is exposed to the controller
-
-Use:
-
-> the activity signal is available to the controller
-
-Instead of:
-
-> clone the current state
-
-Use:
-
-> initialize two rollouts from the same state
-
-Instead of:
-
-> execution contract
-
-Use:
-
-> execution constraints or evaluation protocol
-
----
-
-# 19. Section-specific guidance
-
-## 19.1 Abstract
-
-The abstract should be one of the easiest parts of the paper to read.
-
-Prefer this sequence:
-
-1. practical/scientific problem;
-2. key limitation of existing setting;
-3. core method;
-4. key mechanism;
-5. main quantitative results;
-6. main conclusion.
-
-Do not put all architectural details in the abstract.
-
-Avoid long strings of modifiers.
-
-Avoid introducing more than two or three new technical terms in one sentence.
-
-Prefer two clear method sentences over one compressed architecture sentence.
-
----
-
-## 19.2 Introduction
-
-The Introduction should progressively narrow the problem.
-
-Recommended flow:
-
-1. real problem;
-2. why existing approaches are insufficient;
-3. specific gap;
-4. proposed idea;
-5. main result;
-6. contributions.
-
-Do not define every simulator detail in the Introduction.
-
-Do not reproduce the Method section early.
-
-Use the Introduction to explain why the method is needed.
-
----
-
-## 19.3 Related Work
-
-Related Work should compare research directions, not list papers.
-
-Avoid:
-
-> A does X. B does Y. C does Z.
-
-Prefer grouping:
-
-> Existing work follows two main directions...
-
-Then explain the distinction.
-
-Keep literature claims tied to citations.
-
-Avoid inflated statements such as:
-
-> has attracted widespread attention
-
-unless supported and necessary.
-
----
-
-## 19.4 Method
-
-Method sections may be technical, but prose around equations should be simple.
-
-The equation provides precision.
-
-The surrounding sentence should explain:
-
-- what the equation means;
-- why it is needed;
-- what enters;
-- what comes out.
-
-Do not rewrite the entire equation in dense prose.
-
-Before an equation:
-state the purpose.
-
-After an equation:
-interpret the important terms.
-
----
-
-## 19.5 Experiments
-
-Experimental prose should answer concrete questions:
-
-- What dataset?
-- What split?
-- What tasks?
-- What baselines?
-- What metrics?
-- What training budget?
-- How many seeds?
-- What hardware, if relevant?
-
-Do not mix motivation, implementation, and results in the same paragraph.
-
-Keep raw configuration details in tables when possible.
-
----
-
-## 19.6 Results
-
-Results should be direct.
-
-Preferred order:
-
-1. state the result;
-2. compare against baseline;
-3. interpret the result.
-
-Do not repeatedly hedge clear numerical differences.
-
-Do not claim statistical significance without testing it.
-
-When multiple seeds correspond only to evaluation randomness, say so explicitly
-once. Do not repeatedly restate the limitation.
-
----
-
-## 19.7 Ablation
-
-Ablations should answer:
-
-> Which component matters, and under what setting?
-
-Avoid pretending every component contributes monotonically.
-
-If an ablation decreases performance, state it directly.
-
-Good academic writing can acknowledge non-monotonic results without excessive
-defensive language.
-
----
-
-## 19.8 Discussion
-
-Discussion should explain patterns that are not obvious from the table.
-
-Do not merely repeat Results.
-
-Useful discussion topics include:
-
-- why different tasks respond differently;
-- tradeoffs;
-- failure modes;
-- mechanism interpretation;
-- transfer limits;
-- computational consequences.
-
-Avoid speculative claims unsupported by the experiments.
-
----
-
-## 19.9 Conclusion
-
-The conclusion should be shorter and simpler than the Introduction.
-
-State:
-
-- what problem was addressed;
-- what the method does;
-- the strongest results;
-- the main implication.
-
-Do not introduce new technical details.
-
-Do not repeat every contribution.
-
-Do not end with generic statements such as:
-
-> This opens exciting avenues for future research.
-
----
-
-## 19.10 Limitations
-
-Limitations should be concrete.
-
-Prefer:
-
-> The experiments use one training initialization and one simulated environment.
-
-Over:
-
-> Several limitations remain and should be addressed in future work.
-
-Name the limitation directly.
-
-Do not over-defend it.
-
----
-
-# 20. Preserve important scientific distinctions
-
-Never remove qualifiers that distinguish fundamentally different claims.
-
-Examples that must often be preserved:
-
-- simulation vs real-world deployment;
-- evaluation seed vs independent training seed;
-- relative improvement vs percentage-point improvement;
-- correlation vs causation;
-- estimated charging energy vs unmet demand;
-- proxy backlog vs physical unserved energy;
-- validation vs test;
-- training-only information vs inference-time input;
-- static travel time vs dynamic traffic;
-- auxiliary target vs policy input.
-
-These distinctions matter more than stylistic simplicity.
-
----
-
-# 21. Handling equations
-
-Never change an equation merely for writing style.
-
-When revising equations and surrounding prose:
-
-1. Preserve symbols.
-2. Preserve indices.
-3. Preserve dimensions.
-4. Preserve normalization.
-5. Preserve masks.
-6. Preserve signs.
-7. Preserve loss weights.
-8. Preserve stop-gradient locations.
-9. Preserve training/inference distinctions.
-
-If prose and equation appear inconsistent, flag the inconsistency.
-
-Do not silently repair scientific content.
-
----
-
-# 22. Handling numbers and results
-
-Never change:
-
-- numerical values;
-- means;
-- standard deviations;
-- percentages;
-- percentage-point differences;
-- sample sizes;
-- seeds;
-- update counts;
-- demonstration counts;
-- parameter counts;
-
-unless the user explicitly asks to recompute them.
-
-Check for internal consistency.
-
-Example:
-
-If the table reports 10.3% and 18.7%, avoid writing "an 8.3-point increase"
-unless the unrounded values justify it and the rounding is explained.
-
-Prefer wording that avoids apparent arithmetic inconsistency.
-
----
-
-# 23. Handling citations
-
-Do not delete a citation merely to simplify a sentence.
-
-Do not move a citation so far from its claim that the source becomes ambiguous.
-
-Do not introduce claims unsupported by the cited source.
-
-When splitting one long sentence into two, ensure the citation still clearly
-supports the correct statement.
-
----
-
-# 24. Natural terminology repetition
-
-Do not force synonym variation.
-
-If the technical object is called:
-
-> vehicle-level executor
-
-continue using:
-
-> vehicle-level executor or executor
-
-Do not cycle through:
-
-- physical executor;
-- movement layer;
-- execution engine;
-- allocation realization module;
-
-unless these are genuinely different concepts.
-
-Terminological consistency improves scientific readability.
-
----
-
-# 25. Academic AI-patterns to watch for
-
-The following patterns are not forbidden individually. High density is the
-problem.
-
-### Pattern A: excessive compound terminology
-
-> data-anchored regional proxy-backlog process
-
-### Pattern B: stacked caution
-
-> may potentially provide evidence suggesting that...
-
-### Pattern C: repetitive conclusion verbs
-
-> indicates...
-> suggests...
-> demonstrates...
-> highlights...
-
-in every paragraph.
-
-### Pattern D: artificial elegance
-
-> serves as, thereby enabling, facilitating, leveraging
-
-when direct verbs would work.
-
-### Pattern E: repeated three-part structures
-
-> efficiency, robustness, and scalability
-
-in paragraph after paragraph.
-
-### Pattern F: significance inflation
-
-> crucial, pivotal, transformative, substantial
-
-without quantitative support.
-
-### Pattern G: unnecessary meta-writing
-
-> It is important to note that...
-> It should be emphasized that...
-> Notably...
-
-State the fact directly.
-
-### Pattern H: over-explaining obvious results
-
-Do not explain every number after reporting it.
-
-### Pattern I: excessive section summaries
-
-Avoid ending every subsection with:
-
-> These results demonstrate...
-
-Use a summary only when it adds interpretation.
-
----
-
-# 26. Rewrite priority
-
-When revising a manuscript, apply changes in this order:
-
-### Priority 1: correctness
-Fix ambiguity, contradiction, incorrect terminology, and numerical inconsistency.
-
-### Priority 2: sentence structure
-Split overloaded sentences and reduce nested clauses.
-
-### Priority 3: information density
-Remove unnecessary qualifiers and repeated details.
-
-### Priority 4: terminology
-Replace raw engineering/config language with scientific descriptions.
-
-### Priority 5: rhythm
-Improve sentence-length variation and paragraph flow.
-
-### Priority 6: polish
-Remove awkward vocabulary and minor stylistic artifacts.
-
-Do not begin by swapping vocabulary while leaving the underlying sentence
-structure unchanged.
-
----
-
-# 27. Paragraph-level workflow
-
-For each paragraph:
-
-### Step 1 — Identify its purpose
-
-Ask:
-
-> What is this paragraph trying to tell the reader?
-
-If there is no clear answer, the paragraph likely contains too many functions.
-
-### Step 2 — Mark essential content
-
-Separate:
-
-- required fact;
-- required condition;
-- supporting detail;
-- optional detail.
-
-### Step 3 — Find the main sentence
-
-The main idea should normally appear early.
-
-### Step 4 — Split overloaded sentences
-
-Do this before changing vocabulary.
-
-### Step 5 — Remove repeated qualifiers
-
-Keep only those needed for scientific interpretation.
-
-### Step 6 — Replace nominalizations where useful
-
-Prefer direct verbs.
-
-### Step 7 — Check rhythm
-
-Read three consecutive sentences.
-
-If all have similar length or structure, revise one.
-
-### Step 8 — Check scientific meaning
-
-Verify that nothing changed in:
-
-- causality;
-- scope;
-- magnitude;
-- experimental setting;
-- model behavior.
-
----
-
-# 28. Sentence-level rewrite test
-
-Before accepting a sentence, ask:
-
-1. Can the reader identify the subject immediately?
+# PART C — Workflow and checks
+
+## C1. Revision priority
+
+1. Correctness: ambiguity, contradiction, wrong terminology, numerical
+   inconsistency, missing conditions.
+2. Procedure and logic: missing overview, missing steps, logical jumps.
+3. Sentence structure: split overloaded sentences, reduce clause depth.
+4. Terminology and notation: coined phrases, undefined terms, several names
+   for one concept, conflicting symbols.
+5. Information density: repeated qualifiers and duplicated details.
+6. Confidence: hedging, overclaiming, unsupported attribution, self-critical
+   statements.
+7. Rhythm and polish.
+
+Do not start by swapping vocabulary while leaving the structure unchanged.
+
+## C2. Paragraph workflow
+
+1. State the paragraph's purpose in one sentence. If you cannot, it does too
+   many things.
+2. Mark the required facts, required conditions, supporting details, and
+   optional details.
+3. Put the main idea early.
+4. Split overloaded sentences before changing words.
+5. Replace coined phrases, abstract nouns, and pretentious words (B4–B6).
+6. Check that every term and symbol is defined and used consistently (B7–B8).
+7. Check confidence (B10–B11).
+8. Read three consecutive sentences for rhythm.
+9. Verify that causality, scope, magnitude, experimental setting, and model
+   behavior are unchanged. Check against code or data when available.
+
+## C3. Sentence test
+
+1. Is the subject clear immediately?
 2. Is the main verb clear?
 3. Does the sentence contain more than one major logical relation?
-4. Are four or more modifiers stacked before one noun?
-5. Are there unnecessary qualifiers?
-6. Is the sentence repeating information from the previous sentence?
-7. Could a direct verb replace an abstract noun phrase?
-8. Does a shorter version preserve all important meaning?
-9. Is the confidence level appropriate?
-10. Would a domain expert understand it on the first read?
+4. Are more than three modifiers stacked before one noun?
+5. Does it contain a coined phrase, a metaphorical verb, or a word with a
+   misleading dominant meaning?
+6. Does it use an abstract noun where a physical quantity is meant?
+7. Is every term and symbol already defined?
+8. Does a "therefore" lack its premise?
+9. Are there unnecessary qualifiers, or is a clear result hedged?
+10. Does it claim more than the evidence shows?
+11. Would a researcher from a neighboring field understand it on the first
+    read?
 
-If questions 3–7 reveal multiple problems, rewrite the sentence.
+If questions 3–10 reveal several problems, rewrite the sentence.
 
----
+## C4. Whole-manuscript audit
 
-# 29. Self-audit checklist
+- Search for red-flag words: causal, exogenous, endogenous, credit, prices,
+  values (as a verb), relief, pressure, commitment, incumbent, residual,
+  admissible, leverage, facilitate, notably, significantly, may potentially,
+  confirms, drives.
+- List every defined term and symbol; check first use, single meaning, and
+  consistent naming across abstract, introduction, body, captions, tables, and
+  algorithm.
+- Check baseline and method names in text, tables, and figure legends.
+- Check that every theorem statement includes its conditions and every proof
+  is written step by step.
+- Check that every number in the text matches the tables.
 
-Before delivering revised academic prose, check:
+## C5. LaTeX and layout check
 
-- No technical meaning has changed.
-- No citations were lost.
-- No numbers were changed.
-- No equations were altered unintentionally.
-- No necessary experimental condition was removed.
-- Most sentences have one main purpose.
-- Long sentences are justified.
-- Compound nouns are readable.
-- Important terms are used consistently.
-- Implementation identifiers are removed unless needed.
-- Claims are neither overconfident nor excessively cautious.
-- Results are stated directly.
-- Paragraphs do not repeat themselves.
-- Method prose explains rather than duplicates equations.
-- Abstract and Conclusion are easier to read than the Method section.
+After editing a LaTeX manuscript:
+
+1. Recompile and confirm that there are no errors or undefined references.
+2. Check the page count against the venue limit.
+3. Look at the rendered pages that changed. Rephrase lines that are visibly
+   stretched or end with an orphaned symbol.
+4. If the project keeps a translation or comparison document, resynchronize it.
+
+## C6. Final checklist
+
+- No technical meaning, number, citation, or equation changed unintentionally.
+- Every condition needed by a claim is stated.
+- Every new term, abbreviation, and symbol is defined at first use, with one
+  name and one meaning throughout.
+- No coined phrases, metaphorical verbs, abstract nouns for quantities, or
+  pretentious vocabulary remain.
+- No stack of more than three modifiers in titles, names, or headings.
+- The experimental procedure is described as an overview before the details,
+  and key scenario values appear in words.
+- Proofs are step by step, with displayed equations and named justifications.
+- Results are stated directly, findings first, with numbers.
+- Claims are neither hedged nor overstated; statistical wording matches the
+  intervals; no unsupported causal attribution.
+- The manuscript supports its contributions; unfavorable findings were
+  reported to the author rather than written into the text.
+- Captions, tables, and the algorithm follow the same rules.
 - The text still sounds academic, not conversational.
 
----
+## C7. Final style target
 
-# 30. Final style target
-
-The final manuscript should sound like it was written by a technically competent
-researcher who wants the reviewer to understand the work quickly.
-
-Do not aim for impressive wording.
-
-Aim for precise ideas expressed in ordinary academic English.
-
-A good revision should make the reader think:
-
-> "The method is technically sophisticated."
-
-not:
-
-> "The sentence is technically sophisticated."
+The manuscript should sound like it was written by a technically competent
+researcher who wants the reviewer to understand the work quickly. A good
+revision makes the reader think "the method is technically sophisticated",
+not "the sentence is technically sophisticated".
