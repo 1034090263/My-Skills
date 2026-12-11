@@ -8,9 +8,10 @@ description: >
   Removes the typical problems of AI-written academic prose: stacked modifiers,
   coined phrases, abstract or pretentious wording, over-compressed text with
   logical jumps, terms used before they are defined, unusual notation,
-  paragraph-style proofs, defensive hedging, unsupported claims, and
-  self-critical statements. Preserves technical meaning, equations, citations,
-  numbers, and scientific claims. Do not use to make academic writing
+  paragraph-style proofs, subjects that cannot perform their verbs, wordy
+  descriptions where a short name exists, defensive hedging, unsupported
+  claims, and self-critical statements. Preserves technical meaning,
+  equations, citations, numbers, and scientific claims. Do not use to make academic writing
   conversational or informal. Do not optimize for AI detectors; optimize for
   clear, natural, technically accurate scholarly writing.
 ---
@@ -245,6 +246,29 @@ Text is condensed until the reader must reconstruct the missing steps.
   and how training, validation, and test windows are drawn.
 - Constructed scenarios are not distinguished from observed data, so readers
   may think a stress level was measured rather than injected.
+
+## A17. Subject and verb that do not fit
+
+The sentence is grammatical, but its subject cannot do, or undergo, what the
+verb says. The reader has to guess what the real subject is. This often
+appears after a sentence is shortened or rearranged.
+
+- "Each region is modeled as an hourly queue." A region is not a queue; the
+  charging energy of the region is what the queue model tracks.
+- "These numbers are selected one unit at a time … and then assigned to
+  individual units." Numbers are not selected one unit at a time, and numbers
+  are not assigned to vehicles; the counts are increased one by one, and the
+  requested dispatches are assigned.
+- "The method is compared with units parked at the depot." A method is
+  compared with another method or policy, not with physical units.
+- "The model couples activity, limits, mobility, and energy so that …"
+  (a model describes or represents; it does not couple quantities).
+- Passive voice that hides the agent: "the counts are selected" without
+  saying by what.
+
+A related problem is a long description where a short, accurate name exists:
+"keeping the units parked at the depot" when "no dispatch" says the same
+thing.
 
 ---
 
@@ -600,6 +624,43 @@ short names as the text.
 - Do not delete or move citations away from the claims they support. When
   splitting a sentence, keep the citation with the correct statement.
 
+## B19. Make every subject able to do what its verb says (fixes A17)
+
+For each sentence, ask: can this subject really perform, or undergo, this
+action? If not, rewrite it with the real agent as subject, usually in the
+active voice.
+
+> Before: Each region is modeled as an hourly queue, in which charging energy
+> that is not served is carried forward as backlog.
+>
+> After: An hourly queue model tracks the charging energy of each region and
+> carries the energy that is not served forward as backlog.
+
+> Before: These numbers are selected one unit at a time with a distance
+> penalty and then assigned to individual units.
+>
+> After: These numbers are built up one unit at a time under a distance
+> penalty, and the requested dispatches are then assigned to individual units.
+
+> Before: The method is compared with keeping the units parked at the depot,
+> a rolling-horizon heuristic, and a rolling-horizon MILP.
+>
+> After: The method is compared with no dispatch, a rolling-horizon
+> heuristic, and a rolling-horizon MILP.
+
+Checks:
+
+- A model, method, or network describes, estimates, selects, or computes; a
+  region, vehicle, or quantity is what those actions act on.
+- Methods are compared with methods or policies, not with objects.
+- In a passive sentence, the agent must be obvious from the context;
+  otherwise name it.
+- When the same object can be named briefly ("no dispatch") or described at
+  length ("keeping the units parked at the depot"), use the short name and
+  make sure the body text connects it to the full description once.
+- Re-check subject–verb fit after every shortening, merge, or reordering of
+  sentences, because these edits often detach a verb from its real subject.
+
 ---
 
 # PART C — Workflow and checks
@@ -627,6 +688,7 @@ Do not start by swapping vocabulary while leaving the structure unchanged.
    optional details.
 3. Put the main idea early.
 4. Split overloaded sentences before changing words.
+4a. Check that each subject can do what its verb says (B19).
 5. Replace coined phrases, abstract nouns, and pretentious words (B4–B6).
 6. Check that every term and symbol is defined and used consistently (B7–B8).
 7. Check confidence (B10–B11).
@@ -637,7 +699,8 @@ Do not start by swapping vocabulary while leaving the structure unchanged.
 ## C3. Sentence test
 
 1. Is the subject clear immediately?
-2. Is the main verb clear?
+2. Is the main verb clear, and can this subject really do, or undergo, what
+   the verb says?
 3. Does the sentence contain more than one major logical relation?
 4. Are more than three modifiers stacked before one noun?
 5. Does it contain a coined phrase, a metaphorical verb, or a word with a
@@ -685,6 +748,8 @@ After editing a LaTeX manuscript:
 - No coined phrases, metaphorical verbs, abstract nouns for quantities, or
   pretentious vocabulary remain.
 - No stack of more than three modifiers in titles, names, or headings.
+- Every subject can perform, or undergo, what its verb says; methods are
+  compared with methods; short accurate names replace long descriptions.
 - The experimental procedure is described as an overview before the details,
   and key scenario values appear in words.
 - Proofs are step by step, with displayed equations and named justifications.
